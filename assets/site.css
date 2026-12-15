@@ -365,6 +365,7 @@ table.br { width: 100%; border-collapse: collapse; margin-top: var(--s-3); font-
 table.br th, table.br td { padding: var(--s-1) 0; border-top: 1px solid var(--rule); text-align: right; font-weight: 400; }
 table.br th:first-child, table.br td:first-child { text-align: left; }
 table.br thead th { color: var(--ink-2); font-size: var(--fs-caps); border-top: 0; padding-top: 0; }
+table.br abbr { text-decoration: none; }
 table.br tbody th { color: var(--ink-2); }
 .method { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--ink-2); line-height: var(--lh-ui); }
 .run { margin-top: auto; padding-top: var(--s-4); display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-2) var(--s-3); flex-wrap: wrap; font-size: var(--fs-small); color: var(--ink-2); }

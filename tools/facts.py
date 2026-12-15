@@ -57,9 +57,9 @@ def time(d, text=None):
 
 
 def times(percent):
-    """A percentage of a browser's time as 'n times', to the nearest half: 196 -> '2', 350 -> '3.5'."""
-    x = round(percent / 100 * 2) / 2
-    return f"{x:g}"
+    """A whole percentage of a browser's figure as a multiple, to one decimal, half up: 130 -> '1.3', 635 -> '6.4'."""
+    tenths = (percent + 5) // 10
+    return f"{tenths // 10}.{tenths % 10}"
 
 
 def esc(s):
@@ -103,8 +103,6 @@ def fetch(url, accept=None):
 def page(path):
     return fetch(RESULTS + path)
 
-
-@functools.lru_cache(None)
 
 # ------------------------------------------------------------------ parsers
 
@@ -167,27 +165,29 @@ def parse_frameworks(html):
 
 
 def parse_performance(html):
-    rnd = int(need(r'<p class="subtitle">Round (\d+):', html, "round")[1])
-    d = {"round": rnd}
-    d["date"] = iso(need(rf"Round {rnd}, (\d{{4}}-\d{{2}}-\d{{2}}), Crane", html, f"round {rnd}'s date")[1])
-    d["machine"] = need(r"Measured on ([^,<]+),", html, "machine")[1].strip()
-    table = need(r'class="listing versus".*?</table>', html, "browser table", re.S)[0]
-    rows = re.findall(r'<tr><th scope="row">([^<]+)</th><td data-label="Version">([^<]+)</td>'
-                      r'<td class="n[^"]*" data-label="Time">(\d+)%</td><td class="n" data-label="Time, workloads">(\d+)</td>'
-                      r'<td class="n[^"]*" data-label="Memory">(\d+)%</td><td class="n" data-label="Memory, workloads">(\d+)</td></tr>',
-                      table)
+    """The Linux series (round 14L on): each browser's row in "Crane against each browser", the host, Safari apart."""
+    m = need(r'<p class="subtitle">Round (\d+[A-Z]?), (\d{4}-\d{2}-\d{2}):', html, "round")
+    d = {"round": m[1], "date": iso(m[2])}
+    m = need(r'class="host-line">Measured on ([^,<]+?)(?: w/ [^,<]+)?, (\d+) cores, ([^,(<]+?) \(Linux', html, "machine")
+    d["cpu"], d["cores"], d["os"] = m[1].strip(), int(m[2]), m[3].strip()
+    section = need(r'<section id="headline">.*?</section>', html, "headline section", re.S)[0]
+    table = need(r'<table class="listing versus">.*?</table>', section, "browser table", re.S)[0]
+    cells = "".join(rf'<td class="n" data-label="{label}">(\d+)%?</td>' for label in
+                    ("Instructions", "Wall time", "Steady memory", "Peak memory", "Workloads"))
+    rows = re.findall(r'<tr><th scope="row">([^<]+)</th>' + cells + '</tr>', table)
+    if len(rows) != len(re.findall(r'<tr><th scope="row">', table)):
+        raise FactError("a browser row does not read as the expected figures")
     if not rows:
         raise FactError("no browser rows found")
-    d["rows"] = [(b, v, int(t), int(m)) for b, v, t, _tw, m, _mw in rows]
-    ts = [r[2] for r in d["rows"]]
-    ms = [r[3] for r in d["rows"]]
-    ws = [int(r[3]) for r in rows] + [int(r[5]) for r in rows]
-    d["time"], d["memory"], d["workloads"] = (min(ts), max(ts)), (min(ms), max(ms)), (min(ws), max(ws))
+    d["rows"] = []
+    for head, *figures in rows:
+        name, _, version = htmllib.unescape(head).strip().partition(" ")
+        d["rows"].append((name, version, *map(int, figures)))
+    for i, key in enumerate(("instructions", "wall", "steady", "peak", "workloads"), start=2):
+        col = [r[i] for r in d["rows"]]
+        d[key] = (min(col), max(col))
+    d["safari"] = '<section id="safari">' in html
     return d
-
-
-
-
 
 
 # ------------------------------------------------------------------ renderers
@@ -196,8 +196,8 @@ EXT = '<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>'
 
 
 def render_wpt(d):
-    files = "file" if d["blocking"] == 1 else "files"
-    gate = f'<b>{fmt(d["blocking"])} {files}</b> block the 0.1 gate'
+    files, verb = ("file", "blocks") if d["blocking"] == 1 else ("files", "block")
+    gate = f'<b>{fmt(d["blocking"])} {files}</b> {verb} the 0.1 gate'
     since = d["zero_since"]
     if d["blocking"] == 0 and since:
         gate += f' since generation {since[0]} ({time(since[1])})'
@@ -226,27 +226,44 @@ def render_frameworks(d):
         '''
 
 
+def span(lo, hi, f=str):
+    return f(lo) if lo == hi else f"{f(lo)} to {f(hi)}"
+
+
+def pct(lo, hi):
+    return f"{lo}%" if lo == hi else f"{lo}–{hi}%"
+
+
 def render_perf(d):
-    rows = "\n".join(f'            <tr><th scope="row">{esc(b)}</th><td>{m}%</td><td>{t}%</td></tr>'
-                     for b, _v, t, m in d["rows"])
-    (t0, t1), (m0, m1), (w0, w1) = d["time"], d["memory"], d["workloads"]
+    rows = "\n".join(f'            <tr><th scope="row">{esc(name)}</th><td>{steady}%</td><td>{ins}%</td><td>{wall}%</td></tr>'
+                     for name, _v, ins, wall, steady, _peak, _w in d["rows"])
+    (i0, i1), (w0, w1) = d["instructions"], d["wall"]
+    multiples = f"{span(i0, i1, times)} times each browser's instructions, and {span(w0, w1, times)} times its wall time"
+    if min(i0, w0) > 100:
+        verdict = f"Crane is slower: about {multiples}."
+    elif max(i1, w1) < 100:
+        verdict = f"Crane is faster: about {multiples}."
+    else:
+        verdict = f"Crane is faster than some browsers and slower than others: about {multiples}."
+    names = [r[0] for r in d["rows"]]
+    browsers = ", ".join(names[:-1]) + f" and {names[-1]}" if len(names) > 1 else names[0]
+    safari = (f' Safari runs on macOS only: <a href="{RESULTS}performance/#safari">its weekly figures</a>.'
+              if d["safari"] else "")
     return f'''
         <div class="duo">
-          <div><p class="num">{m0}–{m1}%</p><p class="lbl">of the memory each browser uses</p></div>
-          <div><p class="num">{t0}–{t1}%</p><p class="lbl">of the time each browser takes</p></div>
+          <div><p class="num">{pct(*d["steady"])}</p><p class="lbl">of the steady memory each browser uses</p></div>
+          <div><p class="num">{pct(i0, i1)}</p><p class="lbl">of the instructions each browser runs</p></div>
         </div>
-        <p class="slower">Crane is slower: about {times(t0)} to {times(t1)} times each browser's time.</p>
+        <p class="slower">{verdict}</p>
         <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th></tr></thead>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col"><abbr title="Instructions">Instr.</abbr></th><th scope="col">Wall time</th></tr></thead>
           <tbody>
 {rows}
           </tbody>
         </table>
-        <p class="method">{esc(d["machine"])}, geometric means over {w0} to {w1} workloads.</p>
-        <p class="run"><span>Round {d["round"]} · {time(d["date"])}</span><a class="ext" href="{RESULTS}performance/">Performance, round {d["round"]}{EXT}</a></p>
+        <p class="method">{esc(browsers)} on Linux, {esc(d["cpu"])}, {d["cores"]} cores: geometric means over {span(*d["workloads"])} workloads.{safari}</p>
+        <p class="run"><span>Round {esc(d["round"])} · {time(d["date"])}</span><a class="ext" href="{RESULTS}performance/">Performance, round {esc(d["round"])}{EXT}</a></p>
         '''
-
-
 
 
 # ------------------------------------------------------------------ the facts

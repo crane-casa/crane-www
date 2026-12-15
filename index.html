@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=7cc4017d">
+<link rel="stylesheet" href="assets/site.css?v=f0c9b70f">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=7cc4017d" defer></script>
+<script src="assets/site.js?v=f0c9b70f" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -99,13 +99,13 @@
 
     <div class="install" id="install">
       <div class="box-head">
-        <span class="what">Install the nightly</span>
-        <span class="plat">Nightly of <code>main</code> · pre-0.1</span>
-        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+        <span class="what">Install Crane 0.1</span>
+        <span class="plat">Release <code>v0.1.0</code> · macOS and Linux</span>
+        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
       </div>
-      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span><span class="ln c"># prints the nightly's date and commit</span></code></pre>
+      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.1.0 (&lt;commit&gt;)</span></code></pre>
     </div>
-    <p class="status"><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases">Nightly builds of <code>main</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> · pre-0.1</span><span>macOS 13+ or Linux · arm64 or x86_64</span></p>
+    <p class="status"><span><a href="releases/0.1/">Crane 0.1.0, the first release</a> · <a href="get-started/#nightly">nightlies</a></span><span>macOS 13+ or Linux · arm64 or x86_64</span></p>
     <p class="status">
       <a href="#results">Measured in public<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
       <a href="#built">Built in public by people and AI agents<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -128,7 +128,7 @@
     </div>
 
     <div class="seg" data-tabs aria-label="Ways to use Crane">
-      <button type="button" id="tab-cli" data-panel="use-cli"><span class="t">CLI</span><span class="d">Command line</span><span class="p">crane-nightly [url]</span></button>
+      <button type="button" id="tab-cli" data-panel="use-cli"><span class="t">CLI</span><span class="d">Command line</span><span class="p">crane [url]</span></button>
       <button type="button" id="tab-mcp" data-panel="use-mcp"><span class="t">MCP</span><span class="d">AI agents</span><span class="p">--mcp · :9223/mcp</span></button>
       <button type="button" id="tab-cdp" data-panel="use-cdp"><span class="t">CDP</span><span class="d">Playwright, Puppeteer</span><span class="p">127.0.0.1:9222</span></button>
       <button type="button" id="tab-zig" data-panel="use-zig"><span class="t">Zig/C</span><span class="d">Embed it</span><span class="p">zig fetch · crane.h</span></button>
@@ -138,7 +138,7 @@
       <section class="panel grid split" id="use-cli" aria-labelledby="use-cli-title">
         <div class="panel-text">
           <h3 id="use-cli-title"><span class="tag">CLI ·</span>A headless browser, as a daemon</h3>
-          <p><code>crane-nightly</code> opens a page and logs what it does until Ctrl-C.</p>
+          <p><code>crane</code> opens a page and logs what it does until Ctrl-C.</p>
           <dl class="facts">
             <div><dt>Ports</dt><dd>CDP <code>127.0.0.1:9222</code>, MCP <code>127.0.0.1:9223/mcp</code>. Taken? <code>--remote-debugging-port=0 --mcp-port=0</code>.</dd></div>
           </dl>
@@ -146,12 +146,12 @@
         </div>
         <div class="panel-code">
           <div class="code">
-            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane-nightly https://example.com"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div>
-            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">crane-nightly</span> https://example.com</span><span class="ln c"># no URL: about:blank</span></code></pre>
+            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane https://example.com"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">crane</span> https://example.com</span><span class="ln c"># no URL: about:blank</span></code></pre>
           </div>
           <figure class="transcript compact">
             <div class="box-head"><span class="what">What it prints</span></div>
-            <ol class="tx"><li><code>crane-nightly <var>YYYY-MM-DD</var> (<var>commit</var>)</code></li><li><code>DevTools listening on ws://127.0.0.1:9222/…</code><span class="tx-tag">CDP</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-tag">MCP</span></li><li class="dim"><code>…</code></li><li><code>[console.log] hello from the page</code><span class="tx-tag">Page</span></li></ol>
+            <ol class="tx"><li><code>crane 0.1.0 (<var>commit</var>)</code></li><li><code>DevTools listening on ws://127.0.0.1:9222/…</code><span class="tx-tag">CDP</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-tag">MCP</span></li><li class="dim"><code>…</code></li><li><code>[console.log] hello from the page</code><span class="tx-tag">Page</span></li></ol>
           </figure>
         </div>
       </section>
@@ -161,14 +161,14 @@
           <h3 id="use-mcp-title"><span class="tag">MCP ·</span>A browser for your AI agent</h3>
           <p>chrome-devtools-mcp's tools, in the browser's own process: no Node, no separate Chrome.</p>
           <dl class="facts">
-            <div><dt>Desktop clients</dt><dd>Give the full path from <code>command -v crane-nightly</code>.</dd></div>
+            <div><dt>Desktop clients</dt><dd>Give the full path from <code>command -v crane</code>.</dd></div>
           </dl>
           <a class="more" href="get-started/#mcp">Codex, Cursor, VS Code, HTTP<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="panel-code">
           <div class="code">
-            <div class="box-head"><span class="what">Claude Code</span><button class="copy" type="button" data-what="the Claude Code command" data-copy="claude mcp add crane -- crane-nightly --mcp"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Claude Code command</span></button></div>
-            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">claude</span> mcp add crane -- crane-nightly <span class="t-fl">--mcp</span></span></code></pre>
+            <div class="box-head"><span class="what">Claude Code</span><button class="copy" type="button" data-what="the Claude Code command" data-copy="claude mcp add crane -- crane --mcp"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Claude Code command</span></button></div>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">claude</span> mcp add crane -- crane <span class="t-fl">--mcp</span></span></code></pre>
           </div>
           <p class="after">Then ask your agent to open a page.</p>
         </div>
@@ -177,7 +177,7 @@
       <section class="panel grid split" id="use-cdp" aria-labelledby="use-cdp-title">
         <div class="panel-text">
           <h3 id="use-cdp-title"><span class="tag">CDP ·</span>Connect the tools you already use</h3>
-          <p>Run <code>crane-nightly</code>, then connect to <code>127.0.0.1:9222</code> as you would to Chrome.</p>
+          <p>Run <code>crane</code>, then connect to <code>127.0.0.1:9222</code> as you would to Chrome.</p>
           <dl class="facts">
             <div><dt>Not before 0.2</dt><dd>Clicks need <a href="#roadmap">layout</a>. Use MCP's <code>click</code> and <code>fill</code>.</dd></div>
           </dl>
@@ -204,14 +204,14 @@
         </div>
         <div class="panel-code">
           <div class="code">
-            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/zig-whatwg/crane#main"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div>
-            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/zig-whatwg/crane#main</span></span></code></pre>
+            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/zig-whatwg/crane#v0.1.0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/zig-whatwg/crane#v0.1.0</span></span></code></pre>
           </div>
           <div class="code">
-            <div class="box-head"><span class="what">main.zig · excerpt</span><button class="copy" type="button" data-what="the Zig excerpt" data-copy='const crane = @import("crane");&#10;&#10;var rt = try crane.initRuntime(.{ .snapshot_path = "" });&#10;defer rt.deinit();&#10;var browser = try crane.Browser.create(allocator, .{});&#10;defer browser.deinit();&#10;try browser.navigate("data:text/html,&lt;title&gt;Hello&lt;/title&gt;");&#10;var result = try browser.eval("\"ran \" + (6 * 7)");&#10;defer result.deinit();'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Zig excerpt</span></button></div>
+            <div class="box-head"><span class="what">main.zig · excerpt</span><button class="copy" type="button" data-what="the Zig excerpt" data-copy='const crane = @import("crane");&#10;&#10;var rt = try crane.initRuntime(.{}); // the snapshot built into Crane&#10;defer rt.deinit();&#10;var browser = try crane.Browser.create(allocator, .{});&#10;defer browser.deinit();&#10;try browser.navigate("data:text/html,&lt;title&gt;Hello&lt;/title&gt;");&#10;var result = try browser.eval("\"ran \" + (6 * 7)");&#10;defer result.deinit();'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Zig excerpt</span></button></div>
 <pre data-lang="zig"><code><span class="t-kw">const</span> crane = <span class="t-fn">@import</span>(<span class="t-str">"crane"</span>);
 
-<span class="t-kw">var</span> rt = <span class="t-kw">try</span> crane.<span class="t-fn">initRuntime</span>(.{ .<span class="t-key">snapshot_path</span> = <span class="t-str">""</span> });
+<span class="t-kw">var</span> rt = <span class="t-kw">try</span> crane.<span class="t-fn">initRuntime</span>(.{}); <span class="t-cm">// the snapshot built into Crane</span>
 <span class="t-kw">defer</span> rt.<span class="t-fn">deinit</span>();
 <span class="t-kw">var</span> browser = <span class="t-kw">try</span> crane.Browser.<span class="t-fn">create</span>(allocator, .{});
 <span class="t-kw">defer</span> browser.<span class="t-fn">deinit</span>();
@@ -229,15 +229,15 @@
   <div class="wrap">
     <div class="head grid split">
       <h2 id="results-title">Measured in public, every run</h2>
-      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-04">4 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
+      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-15">15 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
     </div>
     <div class="proof">
       <div class="cell" id="proof-wpt">
         <h3>Web Platform Tests</h3><!--fact:wpt-->
-        <p class="num pass">1,908,500 <span class="of">/ 1,916,620</span></p>
-        <p class="note">subtests passing across 15,126 files of the 0.1 worklist.</p>
-        <p class="note"><b>0 files</b> block the 0.1 gate since generation 241 (<time datetime="2026-11-27">27 Nov 2026</time>). <a href="https://zig-whatwg.github.io/crane/#history">Every generation</a>.</p>
-        <p class="run"><span>Generation 242 · <time datetime="2026-12-03">3 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="num pass">1,908,694 <span class="of">/ 1,916,818</span></p>
+        <p class="note">subtests passing across 15,158 files of the 0.1 worklist.</p>
+        <p class="note"><b>0 files</b> block the 0.1 gate since generation 246 (<time datetime="2026-12-15">15 Dec 2026</time>). <a href="https://zig-whatwg.github.io/crane/#history">Every generation</a>.</p>
+        <p class="run"><span>Generation 247 · <time datetime="2026-12-15">15 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:wpt-->
       </div>
       <div class="cell" id="proof-frameworks">
@@ -255,22 +255,21 @@
       <div class="cell" id="proof-perf">
         <h3>Memory and time</h3><!--fact:perf-->
         <div class="duo">
-          <div><p class="num">5–28%</p><p class="lbl">of the memory each browser uses</p></div>
-          <div><p class="num">196–350%</p><p class="lbl">of the time each browser takes</p></div>
+          <div><p class="num">4–32%</p><p class="lbl">of the steady memory each browser uses</p></div>
+          <div><p class="num">130–618%</p><p class="lbl">of the instructions each browser runs</p></div>
         </div>
-        <p class="slower">Crane is slower: about 2 to 3.5 times each browser's time.</p>
+        <p class="slower">Crane is slower: about 1.3 to 6.2 times each browser's instructions, and 1.2 to 6.4 times its wall time.</p>
         <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th></tr></thead>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col"><abbr title="Instructions">Instr.</abbr></th><th scope="col">Wall time</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Chrome</th><td>8%</td><td>288%</td></tr>
-            <tr><th scope="row">Firefox</th><td>5%</td><td>257%</td></tr>
-            <tr><th scope="row">Safari</th><td>12%</td><td>216%</td></tr>
-            <tr><th scope="row">Lightpanda</th><td>28%</td><td>350%</td></tr>
-            <tr><th scope="row">Ladybird</th><td>15%</td><td>196%</td></tr>
+            <tr><th scope="row">Chrome</th><td>6%</td><td>165%</td><td>169%</td></tr>
+            <tr><th scope="row">Firefox</th><td>4%</td><td>175%</td><td>213%</td></tr>
+            <tr><th scope="row">Lightpanda</th><td>32%</td><td>618%</td><td>635%</td></tr>
+            <tr><th scope="row">Ladybird</th><td>14%</td><td>130%</td><td>122%</td></tr>
           </tbody>
         </table>
-        <p class="method">Apple M4 Pro, geometric means over 58 to 63 workloads.</p>
-        <p class="run"><span>Round 13 · <time datetime="2026-12-03">3 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance, round 13<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="method">Chrome, Firefox, Lightpanda and Ladybird on Linux, AMD RYZEN AI MAX+ 395, 32 cores: geometric means over 100 to 109 workloads. Safari runs on macOS only: <a href="https://zig-whatwg.github.io/crane/performance/#safari">its weekly figures</a>.</p>
+        <p class="run"><span>Round 19L · <time datetime="2026-12-15">15 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance, round 19L<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:perf-->
       </div>
     </div>
@@ -482,9 +481,9 @@
           <li>The Chrome DevTools Protocol, for Playwright and Puppeteer</li>
           <li>A built-in MCP server with chrome-devtools-mcp's tools</li>
           <li>The <code>crane</code> CLI for macOS and Linux, and <code>crane-lib</code> for Zig and C</li>
-          <li>Released when no WPT file on the 0.1 worklist blocks</li>
+          <li>Released with no WPT file on the 0.1 worklist blocking</li>
         </ul>
-        <p class="ms-link"><a class="ext" href="https://github.com/zig-whatwg/crane/milestone/1">Everything in milestone 0.1<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="ms-link"><a href="releases/0.1/">What 0.1 ships</a> · <a class="ext" href="https://github.com/zig-whatwg/crane/milestone/1">Everything in milestone 0.1<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </div>
       <div class="ms">
         <div class="ms-h"><span class="ver">0.2</span><h3>Next</h3></div>
@@ -549,11 +548,11 @@
     <h2 id="closing-title">Install it in one line.</h2>
         <div class="install">
       <div class="box-head">
-        <span class="what">Install the nightly</span>
-        <span class="plat">Nightly of <code>main</code> · pre-0.1</span>
-        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+        <span class="what">Install Crane 0.1</span>
+        <span class="plat">Release <code>v0.1.0</code> · macOS and Linux</span>
+        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
       </div>
-      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span></code></pre>
+      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span></code></pre>
     </div>
     <p class="paths-row">
       <a class="ext" href="https://github.com/zig-whatwg/crane/blob/main/install">Read the installer<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -578,7 +577,7 @@
   <div class="wrap">
     <div class="about">
       <a class="brand" href="./" aria-label="Crane, home"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path class="gap" d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</a>
-      <p>A headless web platform engine written in Zig. Pre-0.1: nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
+      <p>A headless web platform engine written in Zig. Crane 0.1.0, and nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
       <p>Crane consulting: <a href="https://dockyard.com">DockYard<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <div class="actions">
         <a class="btn" href="https://github.com/zig-whatwg/crane" aria-label="Star Crane on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Star Crane on GitHub<span class="count" data-stars hidden></span></a>
@@ -588,7 +587,7 @@
     </div>
     <div><span class="col-label">Use</span><ul><li><a href="get-started/">Get started</a></li><li><a href="get-started/#install">Installer options</a></li><li><a href="get-started/#cli">Run it</a></li><li><a href="get-started/#mcp">AI agents</a></li><li><a href="get-started/#cdp">Playwright and Puppeteer</a></li><li><a href="get-started/#zig">Zig and C</a></li><li><a href="get-started/#source">Build from source</a></li></ul></div>
     <div><span class="col-label">Evidence</span><ul><li><a href="https://zig-whatwg.github.io/crane/">WPT results</a></li><li><a href="https://zig-whatwg.github.io/crane/frameworks/">Frameworks</a></li><li><a href="https://zig-whatwg.github.io/crane/performance/">Performance</a></li><li><a href="https://zig-whatwg.github.io/crane/mcp/">MCP parity</a></li></ul></div>
-    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/zig-whatwg/crane">GitHub</a></li><li><a href="https://github.com/zig-whatwg/crane/releases">Nightly releases</a></li><li><a href="https://github.com/zig-whatwg/crane/milestones">Milestones</a></li><li><a href="https://github.com/zig-whatwg/crane/issues">Issues</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
+    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/zig-whatwg/crane">GitHub</a></li><li><a href="releases/0.1/">Crane 0.1</a></li><li><a href="https://github.com/zig-whatwg/crane/releases">Releases</a></li><li><a href="https://github.com/zig-whatwg/crane/milestones">Milestones</a></li><li><a href="https://github.com/zig-whatwg/crane/issues">Issues</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/zig-whatwg/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
   </div>
 </footer>
 </body>

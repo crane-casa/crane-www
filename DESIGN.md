@@ -388,7 +388,7 @@ Sticky 60px header on paper with a 1px bottom rule. Links are Archivo UI at 550 
 - **Focus:** the global 2px blue outline, 3px offset.
 
 ### Install block (the primary action)
-A raised box with a hairline frame. Its header bar (raised-2, 48px) carries the title ("Install the nightly"), the platform note and the Copy button, right-aligned. Below it the full command in Source Code Pro 15px, one command per line, wrapped with a hanging indent; URL segments stay whole when they fit. Copy writes to the clipboard, shows "Copied" in pass green for two seconds and announces it in a polite live region; when the clipboard is unavailable it selects the text and says which key copies. It appears once in the hero and once in the closing band.
+A raised box with a hairline frame. Its header bar (raised-2, 48px) carries the title ("Install Crane 0.1"), the platform note and the Copy button, right-aligned. Below it the full command in Source Code Pro 15px, one command per line, wrapped with a hanging indent; URL segments stay whole when they fit. Copy writes to the clipboard, shows "Copied" in pass green for two seconds and announces it in a polite live region; when the clipboard is unavailable it selects the text and says which key copies. It appears once in the hero and once in the closing band.
 
 ### Four ways to use it (signature)
 A four-cell segmented control above a ruled panel. Each tab carries a label (CLI, MCP, CDP, Zig/C), an audience word (Command line, AI agents, Playwright and Puppeteer, Embed it) and a mono path; the selected tab fills with blue-wash and a 1.5px blue inset ring. It is an ARIA tablist (arrows, Home, End), deep-linkable by hash, and without script every panel shows in order. Each panel is a 5|7 split: one line of text, a ruled What you need / What you get back list, the command in a code box, a link into Get started. Panels crossfade in 150 ms. The Zig/C panel ends in the DockYard box.
@@ -426,7 +426,7 @@ Hairline-topped columns on paper: the about column (wordmark, one paragraph, Doc
 - **Do** keep every surface on paper, raised or media, separated by 1px rules; stack grounds, do not frame with colour.
 - **Do** reserve blue for what is actionable or selected, green for passing figures, and the five subsystem hues for the exploded drawing's balloons, key, lifted plate and glyph.
 - **Do** write every number from its source: the facts between `<!--fact:NAME-->` markers come from `tools/facts.py` with their dates, the drawings from `tools/drawings.py`.
-- **Do** use `crane-nightly` in every command; a release will be `crane`.
+- **Do** use `crane`, the release, in every command; `crane-nightly` only where a nightly is meant (Get started's Nightlies, the quarantine note, the crash-log table).
 - **Do** keep pages complete without script, URLs relative, tap targets at 44px on coarse pointers and text readable at 200% and at 320px.
 - **Do** say what is not there with a dashed grey outline, and say what the limits are next to the claim.
 - **Do** keep the mark as approved: three plates, the top dashed.
