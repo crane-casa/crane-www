@@ -141,16 +141,17 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         <table class="table">
           <thead><tr><th scope="col">Measure</th><th scope="col">Generation 246</th></tr></thead>
           <tbody>
-            <tr><td>Subtests passing</td><td>{{GEN246_PASSING_SUBTESTS}} of {{GEN246_TOTAL_SUBTESTS}}</td></tr>
-            <tr><td>Files on the worklist</td><td>{{GEN246_FILES}}</td></tr>
-            <tr><td>Files blocking the gate</td><td>{{GEN246_BLOCKING_FILES}}</td></tr>
-            <tr><td>Pass rate outside <code>encoding/</code></td><td>{{GEN246_RATE_OUTSIDE_ENCODING}}</td></tr>
-            <tr><td>Mean pass rate per file</td><td>{{GEN246_MEAN_FILE_RATE}}</td></tr>
-            <tr><td>Exempt files, each with its evidence</td><td>{{GEN246_EXEMPT_FILES}}</td></tr>
+            <tr><td>Subtests passing</td><td>1,908,665 of 1,916,839 (99.57%)</td></tr>
+            <tr><td>Files on the worklist</td><td>15,158 WPT files, and 2,544 of Crane's own tests (0 blocking), counted apart</td></tr>
+            <tr><td>Files blocking the gate</td><td>0</td></tr>
+            <tr><td>Pass rate outside <code>encoding/</code></td><td>98.9%</td></tr>
+            <tr><td>Mean pass rate per file</td><td>96.1%</td></tr>
+            <tr><td>Exempt files, each with its evidence</td><td>407</td></tr>
           </tbody>
         </table>
-        <p class="back"><span>Generation 246 · <time datetime="{{GEN246_DATE_ISO}}">{{GEN246_DATE}}</time></span> · <a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="back"><span>Generation 246 · <time datetime="2026-12-15">15 Dec 2026</time></span> · <a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <p>A file can be exempt only for one of six reasons, each listed with its evidence in <a class="ext" href="https://github.com/zig-whatwg/crane/blob/v0.1.0/tools/wpt_gate_exemptions.txt"><code>tools/wpt_gate_exemptions.txt</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>: all three browsers intentionally do otherwise; a test bug filed upstream; geometry no renderer answers yet (<code>needs-renderer</code>); a media decoder the platform does not have (<code>needs-decoder</code>); Crane equals the browser majority subtest by subtest (<code>follows-majority</code>); or a feature only one browser ships (<code>single-shipper</code>). <code>encoding/</code> holds a large share of the subtests, which is why the rate outside it is shown.</p>
+        <p>Beside Lightpanda's nightly of the same day, on the 18,539 test URLs both run, Crane is ahead in 148 of 155 areas, level in 4 and behind in 3.</p>
       </section>
 
       <section aria-labelledby="performance">
