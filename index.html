@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=7cc4017d">
+<link rel="stylesheet" href="assets/site.css?v=f0c9b70f">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=7cc4017d" defer></script>
+<script src="assets/site.js?v=f0c9b70f" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -229,15 +229,15 @@
   <div class="wrap">
     <div class="head grid split">
       <h2 id="results-title">Measured in public, every run</h2>
-      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-04">4 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
+      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-15">15 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
     </div>
     <div class="proof">
       <div class="cell" id="proof-wpt">
         <h3>Web Platform Tests</h3><!--fact:wpt-->
-        <p class="num pass">1,908,500 <span class="of">/ 1,916,620</span></p>
-        <p class="note">subtests passing across 15,126 files of the 0.1 worklist.</p>
-        <p class="note"><b>0 files</b> block the 0.1 gate since generation 241 (<time datetime="2026-11-27">27 Nov 2026</time>). <a href="https://zig-whatwg.github.io/crane/#history">Every generation</a>.</p>
-        <p class="run"><span>Generation 242 · <time datetime="2026-12-03">3 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="num pass">1,908,694 <span class="of">/ 1,916,818</span></p>
+        <p class="note">subtests passing across 15,158 files of the 0.1 worklist.</p>
+        <p class="note"><b>0 files</b> block the 0.1 gate since generation 246 (<time datetime="2026-12-15">15 Dec 2026</time>). <a href="https://zig-whatwg.github.io/crane/#history">Every generation</a>.</p>
+        <p class="run"><span>Generation 247 · <time datetime="2026-12-15">15 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:wpt-->
       </div>
       <div class="cell" id="proof-frameworks">
@@ -255,22 +255,21 @@
       <div class="cell" id="proof-perf">
         <h3>Memory and time</h3><!--fact:perf-->
         <div class="duo">
-          <div><p class="num">5–28%</p><p class="lbl">of the memory each browser uses</p></div>
-          <div><p class="num">196–350%</p><p class="lbl">of the time each browser takes</p></div>
+          <div><p class="num">4–32%</p><p class="lbl">of the steady memory each browser uses</p></div>
+          <div><p class="num">130–618%</p><p class="lbl">of the instructions each browser runs</p></div>
         </div>
-        <p class="slower">Crane is slower: about 2 to 3.5 times each browser's time.</p>
+        <p class="slower">Crane is slower: about 1.3 to 6.2 times each browser's instructions, and 1.2 to 6.4 times its wall time.</p>
         <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th></tr></thead>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col"><abbr title="Instructions">Instr.</abbr></th><th scope="col">Wall time</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Chrome</th><td>8%</td><td>288%</td></tr>
-            <tr><th scope="row">Firefox</th><td>5%</td><td>257%</td></tr>
-            <tr><th scope="row">Safari</th><td>12%</td><td>216%</td></tr>
-            <tr><th scope="row">Lightpanda</th><td>28%</td><td>350%</td></tr>
-            <tr><th scope="row">Ladybird</th><td>15%</td><td>196%</td></tr>
+            <tr><th scope="row">Chrome</th><td>6%</td><td>165%</td><td>169%</td></tr>
+            <tr><th scope="row">Firefox</th><td>4%</td><td>175%</td><td>213%</td></tr>
+            <tr><th scope="row">Lightpanda</th><td>32%</td><td>618%</td><td>635%</td></tr>
+            <tr><th scope="row">Ladybird</th><td>14%</td><td>130%</td><td>122%</td></tr>
           </tbody>
         </table>
-        <p class="method">Apple M4 Pro, geometric means over 58 to 63 workloads.</p>
-        <p class="run"><span>Round 13 · <time datetime="2026-12-03">3 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance, round 13<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="method">Chrome, Firefox, Lightpanda and Ladybird on Linux, AMD RYZEN AI MAX+ 395, 32 cores: geometric means over 100 to 109 workloads. Safari runs on macOS only: <a href="https://zig-whatwg.github.io/crane/performance/#safari">its weekly figures</a>.</p>
+        <p class="run"><span>Round 19L · <time datetime="2026-12-15">15 Dec 2026</time></span><a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance, round 19L<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:perf-->
       </div>
     </div>
