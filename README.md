@@ -40,7 +40,7 @@ per page, and `tools/facts.py` rewrites them from their sources with the date of
 | :--- | :--- |
 | `wpt` | The WPT results page: subtests, files and the 0.1 gate |
 | `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, and the dates of those runs |
-| `perf` | The performance page: memory and time beside each browser, its round and date |
+| `perf` | The performance page (the Linux series, round 14L on): steady memory, instructions and wall time beside each browser, the host, the round and its date; Safari, measured weekly on macOS, is linked, not mixed in |
 | `read` | The date the figures were copied (written only when all three above were fetched) |
 
 ```bash
