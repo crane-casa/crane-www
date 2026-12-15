@@ -196,8 +196,8 @@ EXT = '<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>'
 
 
 def render_wpt(d):
-    files = "file" if d["blocking"] == 1 else "files"
-    gate = f'<b>{fmt(d["blocking"])} {files}</b> block the 0.1 gate'
+    files, verb = ("file", "blocks") if d["blocking"] == 1 else ("files", "block")
+    gate = f'<b>{fmt(d["blocking"])} {files}</b> {verb} the 0.1 gate'
     since = d["zero_since"]
     if d["blocking"] == 0 and since:
         gate += f' since generation {since[0]} ({time(since[1])})'

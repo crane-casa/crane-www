@@ -100,6 +100,12 @@ class Rendering(unittest.TestCase):
         d = facts.parse_wpt(WPT)
         self.assertIn('<time datetime="2026-12-03">3 Dec 2026</time>', facts.render_wpt(d))
 
+    def test_one_blocking_file_blocks(self):
+        d = dict(facts.parse_wpt(WPT), blocking=1)
+        self.assertIn("<b>1 file</b> blocks the 0.1 gate", facts.render_wpt(d))
+        d = dict(d, blocking=2)
+        self.assertIn("<b>2 files</b> block the 0.1 gate", facts.render_wpt(d))
+
     def test_times(self):
         self.assertEqual(facts.times(196), "2")
         self.assertEqual(facts.times(350), "3.5")
