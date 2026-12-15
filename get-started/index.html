@@ -137,7 +137,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
           <div><dt>--modify-path</dt><dd>Adds <code>~/.local/bin</code> to your PATH.</dd></div>
           <div><dt>--list</dt><dd>Shows what is installed.</dd></div>
           <div><dt>--rollback</dt><dd>Returns to the one installed before.</dd></div>
-          <div><dt>--uninstall</dt><dd>Removes everything.</dd></div>
+          <div><dt>--uninstall</dt><dd>Removes the release, every part of it, and its link (<code>--channel nightly</code>: the nightlies); the other channel is never touched.</dd></div>
           <div><dt>CRANE_INSTALL_DIR=&lt;dir&gt;</dt><dd>Moves <code>~/.crane/release</code> (<code>~/.crane/nightly</code> with <code>--channel nightly</code>).</dd></div>
         </dl>
 
@@ -161,7 +161,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         <p>Every night <code>main</code> is built and published as a pre-release by the same pipeline as a release. A nightly is <code>crane-nightly</code>: its own binary, profile directory and crash log, so it installs beside a release and never replaces <code>crane</code>.</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the commands" data-copy="curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash -s -- --channel nightly
 crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/zig-whatwg</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/main</span><wbr><span class="nw">/install</span> <span class="t-op">|</span> <span class="t-fn">bash</span> <span class="t-fl">-s</span> -- <span class="t-fl">--channel</span> nightly</span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span><span class="ln c"># crane-nightly YYYY-MM-DD (&lt;commit&gt;)</span></code></pre></div>
-        <p>It lives in <code>~/.crane/nightly/&lt;tag&gt;/</code> and links <code>~/.local/bin/crane</code>. Every command on this page works with <code>crane-nightly</code> in place of <code>crane</code>. Tags are <code>nightly-YYYY-MM-DD</code>, on the <a class="ext" href="https://github.com/zig-whatwg/crane/releases">Releases page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
+        <p>It lives in <code>~/.crane/nightly/&lt;tag&gt;/</code> and links <code>~/.local/bin/crane-nightly</code>. Every command on this page works with <code>crane-nightly</code> in place of <code>crane</code>. Tags are <code>nightly-YYYY-MM-DD</code>, on the <a class="ext" href="https://github.com/zig-whatwg/crane/releases">Releases page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
         
         <h3 id="quarantine">macOS: “Apple could not verify … is free of malware”</h3>
         <p>A release's macOS binaries are signed with a Developer ID and notarized by Apple, so they run after a browser download too. Nightlies are not notarized, so a nightly a browser downloads is quarantined; <code>curl</code> and the installer are not affected. Clear it once:</p>
