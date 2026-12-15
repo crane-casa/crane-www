@@ -1,6 +1,6 @@
 """Syntax-highlights the code blocks in the pages, at build time.
 
-    python3 tools/highlight.py          # rewrite index.html and get-started/index.html
+    python3 tools/highlight.py          # rewrite every page with code blocks (PAGES)
     python3 tools/highlight.py --check  # exit 1 if a page would change
 
 Every <pre><code> block carries data-lang on its <pre> (shell, js, json, toml, zig). Its text is tokenized and
@@ -14,7 +14,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "get-started/index.html"]
+PAGES = ["index.html", "get-started/index.html", "releases/0.1/index.html"]
 TOKEN_CLASSES = ("t-kw", "t-str", "t-num", "t-cm", "t-fn", "t-key", "t-fl", "t-var", "t-op",
                  "kw", "str", "cm")  # the last three are the hand-written classes this tool replaces
 

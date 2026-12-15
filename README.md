@@ -3,13 +3,14 @@
 The website of [Crane](https://github.com/zig-whatwg/crane), a headless web platform engine written in Zig: "the
 browser, minus the pixels". It is published at <https://zig-whatwg.github.io/crane-www/>.
 
-Two pages and a not-found page, hand-written HTML with one stylesheet and one small script, no build step and no
+Three pages and a not-found page, hand-written HTML with one stylesheet and one small script, no build step and no
 Node toolchain:
 
 | Path | What it is |
 | :--- | :--- |
 | `index.html` | The home page: what Crane is, the one-line install, four ways to use it, the published figures, the spec beside the code, the parts, the roadmap, Crane Weekly |
 | `get-started/index.html` | Install, run, MCP, CDP, Zig and C, the limits, building from source, reporting a bug |
+| `releases/0.1/index.html` | The 0.1 release: what it ships, the 0.1 gate, memory and time, downloads, releases and nightlies, what is next |
 | `404.html` | Served by GitHub Pages for any missing path |
 | `assets/site.css`, `assets/site.js` | The one stylesheet and the one script; every page reads without the script |
 | `assets/fonts/` | Archivo, Source Serif 4 and Source Code Pro, self-hosted (SIL OFL 1.1) |
@@ -52,13 +53,29 @@ It never invents a value: when a source cannot be fetched or does not say what t
 keeps what it had, the script names it, and it exits 1. Python 3 standard library only. Run it before every deploy and commit the result.
 
 The site never names a nightly tag or date (nightlies change every night; the user, 2026-12-04): it links the Releases
-page instead. In the browser, `assets/site.js` shows the GitHub star count when the GitHub API answers; when it does
+page instead. A release is named by its tag (`v0.1.0`), which never changes. In the browser, `assets/site.js` shows the GitHub star count when the GitHub API answers; when it does
 not, the count stays hidden.
 
 ## Syntax highlighting: `tools/highlight.py`
 
 Run `python3 tools/highlight.py` after editing any code block (the language comes from `data-lang` on the `<pre>`, set
 from the box label the first time), then `python3 tools/drawings.py` to restamp the asset version.
+
+## Announcing a release
+
+`releases/0.1/index.html` is the pattern. For a new release `<x.y>`:
+
+1. Copy it to `releases/<x.y>/index.html` and change the version, the tags (`v<x.y.z>`, `libcrane-v<x.y.z>`), the links
+   and what the release ships.
+2. Its figures are the release's own, fixed at release: they are not `tools/facts.py` regions (those follow the
+   latest run). Fill every placeholder from the generation and the performance round the release cites -
+   `{{GEN<N>_*}}`, `{{PERF_*}}`, `{{RELEASE_DATE}}` and `{{RELEASE_DATE_ISO}}` - and check that
+   `grep -rn '{{' index.html get-started releases sitemap.xml` prints nothing before you deploy.
+3. Add the page to `PAGES` in `tools/highlight.py`, to `FIGURES` in `tools/drawings.py`, to the check loop in
+   `.github/workflows/pages.yml` (`releases/` is copied whole) and to `sitemap.xml`.
+4. Point the install boxes, the hero status line, the roadmap and the footers of `index.html` and
+   `get-started/index.html` at the release.
+5. Run `python3 tools/highlight.py`, `python3 tools/drawings.py` and `python3 tools/facts.py`, and commit.
 
 ## Adding a Crane Weekly episode
 
@@ -82,7 +99,7 @@ nightly archive (Get started) between `<!--NAME:start-->` and `<!--NAME:end-->` 
 ## Deploy
 
 `.github/workflows/pages.yml` publishes on every push to `main`. It copies an allow-list into `_site`:
-`index.html`, `get-started/`, `404.html`, `assets/`, `favicon*`, `apple-touch-icon.png`, `icon-*.png`, `robots.txt`
+`index.html`, `get-started/`, `releases/`, `404.html`, `assets/`, `favicon*`, `apple-touch-icon.png`, `icon-*.png`, `robots.txt`
 and `sitemap.xml`, fails if a page refers to a local file that was not copied, and deploys it with
 `actions/upload-pages-artifact` and `actions/deploy-pages`. Everything else in the repository (`.impeccable/`,
 `PRODUCT.md`, `DESIGN.md`, `tools/`, this README) is never published. In the repository's settings, Pages must use

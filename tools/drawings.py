@@ -203,6 +203,7 @@ def caption_under(I, u, v, z, text, sub=None):
 FIGURES = {
     "index.html": {"fig1": fig1},
     "get-started/index.html": {},
+    "releases/0.1/index.html": {},
 }
 STAMPED = list(FIGURES) + ["404.html"]
 
