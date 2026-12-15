@@ -89,7 +89,7 @@
     <div class="wrap">
       <h1>Crane 0.1</h1>
       <p class="lede">The first release of Crane, a headless web platform engine written in Zig: the WHATWG and W3C specifications, implemented algorithm by algorithm on V8.</p>
-      <p class="status"><span>Release <code>v0.1.0</code> · <time datetime="{{RELEASE_DATE_ISO}}">{{RELEASE_DATE}}</time></span><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases/tag/v0.1.0">Release notes and downloads<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64</span></p>
+      <p class="status"><span>Release <code>v0.1.0</code> · <time datetime="2026-12-15">December 15, 2026</time></span><span><a class="ext" href="https://github.com/zig-whatwg/crane/releases/tag/v0.1.0">Release notes and downloads<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64</span></p>
     </div>
   </div>
 
@@ -137,36 +137,36 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
 
       <section aria-labelledby="gate">
         <h2 id="gate">The 0.1 gate</h2>
-        <p>0.1 shipped when no file on its <a class="ext" href="https://github.com/zig-whatwg/crane/blob/v0.1.0/tests/wpt_0_1_worklist.txt">WPT worklist<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> blocked. A file blocks when it times out, errors or crashes, or runs with none of its subtests passing. The gate's figures, from generation {{GEN_NUMBER}}:</p>
+        <p>0.1 shipped when no file on its <a class="ext" href="https://github.com/zig-whatwg/crane/blob/v0.1.0/tests/wpt_0_1_worklist.txt">WPT worklist<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> blocked. A file blocks when it times out, errors or crashes, or runs with none of its subtests passing. The gate's figures, from generation 247:</p>
         <table class="table">
-          <thead><tr><th scope="col">Measure</th><th scope="col">Generation {{GEN_NUMBER}}</th></tr></thead>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Generation 247</th></tr></thead>
           <tbody>
-            <tr><td>Subtests passing</td><td>{{GEN_PASSING_SUBTESTS}} of {{GEN_TOTAL_SUBTESTS}} ({{GEN_PASS_RATE}})</td></tr>
-            <tr><td>Files on the worklist</td><td>{{GEN_WPT_FILES}} WPT files, and {{GEN_CRANE_FILES}} of Crane's own tests ({{GEN_CRANE_BLOCKING}} blocking), counted apart</td></tr>
-            <tr><td>Files blocking the gate</td><td>{{GEN_BLOCKING_FILES}}</td></tr>
-            <tr><td>Pass rate outside <code>encoding/</code></td><td>{{GEN_RATE_OUTSIDE_ENCODING}}</td></tr>
-            <tr><td>Mean pass rate per file</td><td>{{GEN_MEAN_FILE_RATE}}</td></tr>
-            <tr><td>Exempt files, each with its evidence</td><td>{{GEN_EXEMPT_FILES}}</td></tr>
+            <tr><td>Subtests passing</td><td>1,908,694 of 1,916,839 (99.58%)</td></tr>
+            <tr><td>Files on the worklist</td><td>15,158 WPT files, and 2,545 of Crane's own tests (0 blocking), counted apart</td></tr>
+            <tr><td>Files blocking the gate</td><td>0</td></tr>
+            <tr><td>Pass rate outside <code>encoding/</code></td><td>98.9%</td></tr>
+            <tr><td>Mean pass rate per file</td><td>96.1%</td></tr>
+            <tr><td>Exempt files, each with its evidence</td><td>408</td></tr>
           </tbody>
         </table>
-        <p class="back"><span>Generation {{GEN_NUMBER}} · <time datetime="{{GEN_DATE_ISO}}">{{GEN_DATE}}</time></span> · <a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="back"><span>Generation 247 · <time datetime="2026-12-15">December 15, 2026</time></span> · <a class="ext" href="https://zig-whatwg.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <p>A file can be exempt only for one of six reasons, each listed with its evidence in <a class="ext" href="https://github.com/zig-whatwg/crane/blob/v0.1.0/tools/wpt_gate_exemptions.txt"><code>tools/wpt_gate_exemptions.txt</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>: all three browsers intentionally do otherwise; a test bug filed upstream; geometry no renderer answers yet (<code>needs-renderer</code>); a media decoder the platform does not have (<code>needs-decoder</code>); Crane equals the browser majority subtest by subtest (<code>follows-majority</code>); or a feature only one browser ships (<code>single-shipper</code>). <code>encoding/</code> holds a large share of the subtests, which is why the rate outside it is shown.</p>
-        <p>Beside Lightpanda's nightly of the same day, on the {{LP_SHARED_URLS}} test URLs both run, Crane is ahead in {{LP_AREAS_AHEAD}} of {{LP_AREAS}} areas, level in {{LP_AREAS_LEVEL}} and behind in {{LP_AREAS_BEHIND}}.</p>
+        <p>Beside Lightpanda's nightly of the same day, on the 18,539 test URLs both run, Crane is ahead in 148 of 155 areas, level in 4 and behind in 3.</p>
       </section>
 
       <section aria-labelledby="performance">
         <h2 id="performance">Memory and time</h2>
         <p>Crane uses a fraction of each browser's memory, and it is slower: it takes longer than each browser on the same workloads.</p>
         <table class="table">
-          <thead><tr><th scope="col">Measure</th><th scope="col">{{PERF_ROUND}}</th></tr></thead>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Round 19L</th></tr></thead>
           <tbody>
-            <tr><td>Memory, as a share of each browser's</td><td>{{PERF_MEMORY_RANGE}}</td></tr>
-            <tr><td>Time, as a share of each browser's</td><td>{{PERF_TIME_RANGE}}</td></tr>
-            <tr><td>Browsers measured</td><td>Chrome, Firefox, Safari, Lightpanda and Ladybird</td></tr>
-            <tr><td>Machine and method</td><td>{{PERF_METHOD}}</td></tr>
+            <tr><td>Memory, as a share of each browser's</td><td>4% (Firefox) to 32% (Lightpanda), steady; 6% of Chrome's, 14% of Ladybird's</td></tr>
+            <tr><td>Time, as a share of each browser's</td><td>122% (Ladybird) to 635% (Lightpanda), wall time; 130% to 618% of their instructions</td></tr>
+            <tr><td>Browsers measured</td><td>Chrome, Firefox, Lightpanda and Ladybird (Safari runs on macOS only: its weekly section is on the performance page)</td></tr>
+            <tr><td>Machine and method</td><td>Linux (Ubuntu 26.04, AMD Ryzen AI Max+ 395, 32 cores), every engine on the same host in alternating order; geometric means over the workloads every engine ran</td></tr>
           </tbody>
         </table>
-        <p class="back"><span>{{PERF_ROUND}} · <time datetime="{{PERF_DATE_ISO}}">{{PERF_DATE}}</time></span> · <a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="back"><span>Round 19L · <time datetime="2026-12-15">December 15, 2026</time></span> · <a class="ext" href="https://zig-whatwg.github.io/crane/performance/">Performance<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </section>
 
       <section aria-labelledby="not">

@@ -52,7 +52,7 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 
 ## Operating Context
 
-- Distribution: releases on GitHub Releases (`v0.1.0` first, {{RELEASE_DATE}}; macOS binaries signed with a Developer ID
+- Distribution: releases on GitHub Releases (`v0.1.0` first, December 15, 2026; macOS binaries signed with a Developer ID
   and notarized), and nightly pre-releases of `main` by the same pipeline (`nightly-YYYY-MM-DD`, last three kept); four targets (linux-x86_64, linux-arm64 with glibc 2.31+, macos-arm64,
   macos-x86_64, macOS 13+), checked with SHA256SUMS. Three archives per target (since 2026-12-08):
   `crane-<tag>-<target>.tar.gz` (`bin/crane-nightly` with the startup snapshot compiled in - renamed from
@@ -90,7 +90,7 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   perf as above.
 - Building from source needs a pinned Zig (0.17.1-dev+77c319a0f0) and V8 15.7.112.43; never a bare
   `zig build`.
-- Status: 0.1.0 released ({{RELEASE_DATE}}); 0.2 next (approximate geometry, CDP part 2, WebMCP, canvas pixels, HTTP/3).
+- Status: 0.1.0 released (December 15, 2026); 0.2 next (approximate geometry, CDP part 2, WebMCP, canvas pixels, HTTP/3).
 
 ## Site decisions (the user, 2026-12-04, design pass)
 
