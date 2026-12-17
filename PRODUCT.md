@@ -102,7 +102,7 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   in-progress marks to keep current (the user, 2026-12-04).
 - No MCP parity number on the home page; link the parity report.
 - State prominently that Crane is built in public by people and AI agents (AGENTS.md, merge gates).
-- The overview video is "Crane Intro" (https://youtu.be/QjbuYSkM1QU, 2026-12-04): a click-to-play cover in the hero
+- The overview video is "Crane Intro" (https://youtu.be/-gtOFwEf8cA, new cut 2026-12-17): a click-to-play cover in the hero
   (self-hosted thumbnail, privacy-enhanced embed on click).
 - Never name a nightly tag or date anywhere on the site (it would need updating every night); link the Releases page.
 - CDP clicks do not work before 0.2 approximate layout (tested 2026-12-04); the site says so and points agents to MCP.
@@ -120,7 +120,7 @@ your project →"; footer: "Crane consulting: DockYard →".
 ## Media
 
 - Crane Weekly (the user's weekly video series): playlist https://www.youtube.com/playlist?list=PLP0yDTwEK-aI ; eight episodes as of 2026-12-17 (Ep 1 dpp-nEZfR5M "What six weeks built", Ep 2 f8Pcc0NqjPE "Deterministic tests", Ep 3 jSwhRgzCNig "The memory diet", Ep 4 n0LcDh2_oNU "Past 1.9 million", Ep 5 gnBaNBQpPug "Unblocked", Ep 6 6I92EVW68qY "Audit week", Ep 7 8dFBcDTbVhQ "Hardening", 3-10 Dec 2026, Ep 8 N81rTUy8RpY "Crane 0.1", 10-17 Dec 2026); covers in ~/projects/crane_explainer/videos/crane-weekly-0N-*/thumbnail.png. Videos play inline on the site, never redirecting (the user, 2026-12-04).
-- An overview video of what Crane is and its goals is "Crane Intro", https://youtu.be/QjbuYSkM1QU (published 2026-12-04).
+- An overview video of what Crane is and its goals is "Crane Intro", https://youtu.be/-gtOFwEf8cA (new cut published 2026-12-17; poster in crane_explainer/videos/crane-intro-poster.png).
 - Roadmap content comes from docs/roadmap.toml (0.1 requirements, 0.2 items, later), shown dated.
 
 ## Brand Commitments
