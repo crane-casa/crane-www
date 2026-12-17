@@ -251,7 +251,7 @@ and step text the live spec no longer has.
 - **C18 · Path tabs lose their meaning on phones.** At <=640px `.d` and `.p` are hidden, leaving "CLI MCP CDP Zig/C".
   An evaluator who does not know "CDP" learns it only after tapping. Keep `.d` at a smaller size, or add the short
   words under the acronyms: "Shell", "AI agent", "Playwright", "Embed".
-- **C19 · The curl line breaks inside `zig-whatwg` on phones** (390 px: "zig-" / "whatwg"). Someone retyping reads a
+- **C19 · The curl line breaks inside `crane-casa` on phones** (390 px: "zig-" / "whatwg"). Someone retyping reads a
   hyphenated wrap. Wrap each URL segment in a `nowrap` span (keep the existing `<wbr>` between them); do not use a
   non-breaking hyphen, which would break select-and-copy.
 - **C20 · The CLI box shows three lines and copies one.** The button copies `crane-nightly https://example.com` while
@@ -338,7 +338,7 @@ home page.
   summary), H1 (blocked embed), C3 (date format).
 - **Video slot** (`.video`): placeholder and future embed. Gaps: H3, H1.
 - **Closing band** (`.closing`): heading, sentence, install box, three buttons. Gaps: O2 (sentence), C13; buttons are
-  clear ("Get started", "Read the results", "zig-whatwg/crane") once O1 is fixed.
+  clear ("Get started", "Read the results", "crane-casa/crane") once O1 is fixed.
 - **Nav** (`.top`): Install, Use, Results, Roadmap, Weekly, GitHub, Get started; phones keep Install, GitHub icon and
   Get started. "Use" is the one vague label: "Use it" (matches "Four ways to use it"). Footer columns: C8.
 

@@ -6,7 +6,7 @@ everything here comes from PRODUCT.md, the Crane README, `docs/roadmap.toml` and
 are marked **[assumption]**. Questions only the user can answer are in section 6.
 
 **What I checked against the sources on 4 Dec 2026.** I fetched the published pages
-(`zig-whatwg.github.io/crane/`, `/frameworks/`, `/performance/`, `/mcp/`, and the seven per-suite pages the parts
+(`crane-casa.github.io/crane/`, `/frameworks/`, `/performance/`, `/mcp/`, and the seven per-suite pages the parts
 grid links to; all return 200). I parsed the WPT revision-history table. I read `docs/roadmap.toml` (last commit
 d186db350, 1 Dec 2026) and the GitHub milestones, releases and traffic through `gh`. I opened the source permalink
 at 9c073b850, the DOM Standard's current section numbering, and the Weekly metadata in
@@ -269,7 +269,7 @@ evidence that holds up when checked, and a next step that works. These are ranke
 |---|---|---|---|---|
 | G1 | **Understand it in a minute** | A first-time visitor can say what Crane is (a headless engine, no pixels), why it is credible (spec algorithms, measured in public) and what it is not yet (slower than browsers, no layout). | **Comprehension test** (method proposal): 5 people across the four audiences get 60 s on the page, then answer three questions (what is it / why believe it / what would you do next). Pass: 4 of 5 answer all three. **Structural check:** the first viewport (1440 and 390) contains the name, the claim, the install command and a link to the evidence. | First viewport has the claim and install but neither the name nor an evidence link (IA-08, IA-11). |
 | G2 | **Every claim survives checking** | No figure, date or status on the site disagrees with its source on the day it is published. | **Hard gate on every deploy:** the refresh script finds 0 mismatches; 0 figures lack a date and a link; 0 hand-copied figures. Count of "since" or "first" claims not checked against the revision history: 0. | 3 wrong (IA-01, IA-03, IA-12), 2 misdated (IA-04, IA-05), 5 duplicated (IA-06). |
-| G3 | **Leave with a working next step on one of four paths** | Install, then the first success on the visitor's path (a daemon running, an agent connected, Playwright connected, `ran 42`). | **Installs:** `download_count` of each nightly's `SHA256SUMS.txt` through the GitHub API, which approximates installer runs. Only three nightlies are kept, so record it daily. **Site → repo click-through:** GitHub traffic referrers for the site's domain (14-day window, so record weekly). **Friction:** new issues mentioning install / PATH / command not found, trending to 0. **Path use:** visits to Get started anchors, which needs analytics (Q2). | `SHA256SUMS.txt`: 6 downloads (nightly-2026-12-03), 3 (12-04, morning). Referrer `zig-whatwg.github.io`, which is today the results site (crane-www is not deployed): 2 visits from 2 people in 14 days. Every exit link is currently stale (IA-02). |
+| G3 | **Leave with a working next step on one of four paths** | Install, then the first success on the visitor's path (a daemon running, an agent connected, Playwright connected, `ran 42`). | **Installs:** `download_count` of each nightly's `SHA256SUMS.txt` through the GitHub API, which approximates installer runs. Only three nightlies are kept, so record it daily. **Site → repo click-through:** GitHub traffic referrers for the site's domain (14-day window, so record weekly). **Friction:** new issues mentioning install / PATH / command not found, trending to 0. **Path use:** visits to Get started anchors, which needs analytics (Q2). | `SHA256SUMS.txt`: 6 downloads (nightly-2026-12-03), 3 (12-04, morning). Referrer `crane-casa.github.io`, which is today the results site (crane-www is not deployed): 2 visits from 2 people in 14 days. Every exit link is currently stale (IA-02). |
 | G4 | **Get feedback before 0.1** | Nightly users report bugs and crashes, with the crash banner, before 0.1 is tagged. | New issues per week from accounts other than the maintainer and bots. Share of crash issues that carry the banner or crash-log entry. Time to first response. | Milestone 0.1: 65 closed, 11 open. Outside-reporter count not yet tracked. |
 | G5 | **Follow along to 0.1** | Returning visitors see what changed: Weekly, the nightly tag, the roadmap. | YouTube Analytics plays with traffic source "embedded", filtered to the site's domain. Playlist subscribers. GitHub stars and watchers trend (17 stars on 3-4 Dec). Return visits, which need analytics (Q2). | 6 episodes, weekly cadence. |
 
@@ -476,7 +476,7 @@ H2  Crane Weekly                                           #weekly
 
     [status facts row: MIT · pre-0.1 nightlies · platforms · built in public (AGENTS.md) · issues ↗]
 H2  Install it in one line.                                #get
-    install box · four path links · [Get started] [Read the results] [zig-whatwg/crane]
+    install box · four path links · [Get started] [Read the results] [crane-casa/crane]
 ```
 
 There is exactly one primary CTA, the install copy. It appears twice, in the hero and the closing band. The header
@@ -666,7 +666,7 @@ static value written by the script, enhanced in the browser from the GitHub API,
 
 ## 6. Open questions only the user can answer
 
-1. **Domain and home.** Where will crane-www live, relative to `zig-whatwg.github.io/crane/` (the results site)?
+1. **Domain and home.** Where will crane-www live, relative to `crane-casa.github.io/crane/` (the results site)?
    This decides the nav labels ("Results" vs "Evidence ↗") and whether GitHub referrer counts can tell the two
    sites apart (G3 signal).
 2. **Analytics.** None, or a cookie-free counter (for example GoatCounter or Plausible)? Without one, the G1, G3

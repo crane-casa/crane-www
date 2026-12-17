@@ -1,6 +1,6 @@
 """Tests for tools/facts.py:  python3 -m unittest tools/test_facts.py
 
-The fixtures copy the shape of the published pages (zig-whatwg.github.io/crane/) and the GitHub API, cut down to the
+The fixtures copy the shape of the published pages (crane-casa.github.io/crane/) and the GitHub API, cut down to the
 parts facts.py reads.
 """
 import json

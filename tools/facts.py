@@ -4,7 +4,7 @@
     python3 tools/facts.py --dry-run  # fetch, then print the diff; write nothing
 
 A figure lives in the pages between <!--fact:NAME--> and <!--/fact:NAME-->, once per page, and nowhere else: the
-results site (https://zig-whatwg.github.io/crane/) is the only source, and this script is the
+results site (https://crane-casa.github.io/crane/) is the only source, and this script is the
 only writer. It never invents a value: when a source cannot be fetched, or does not say what this script expects
 (a figure, its date, a run id), the region keeps what it had and the script says so and exits 1.
 
@@ -24,8 +24,8 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "get-started/index.html"]
-RESULTS = "https://zig-whatwg.github.io/crane/"
-REPO = "https://github.com/zig-whatwg/crane"
+RESULTS = "https://crane-casa.github.io/crane/"
+REPO = "https://github.com/crane-casa/crane"
 TODAY = datetime.date.today()
 
 

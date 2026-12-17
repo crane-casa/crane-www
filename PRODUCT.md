@@ -13,7 +13,7 @@ amount of progressive-enhancement JavaScript, no build step and no Node toolchai
 Pages or any static host. Chosen because the sibling results site (crane/tools/wpt_site) already holds
 the rule "content is HTML, script only enhances", and Crane's project has no Node dependency to inherit.
 Deploy target (the user, 2026-12-04): GitHub Pages for now, as a project site (the repo has no remote yet; the
-results site already owns zig-whatwg.github.io/crane/). So every link is relative and works under any subpath, and the
+results site already owns crane-casa.github.io/crane/). So every link is relative and works under any subpath, and the
 deploy publishes only the site's own files (never .impeccable/, PRODUCT.md, DESIGN.md or mockups). Custom domain: later.
 
 ## Users
@@ -33,7 +33,7 @@ crane-www is Crane's front door: the project home that explains what Crane is, p
 continuously published evidence, and gets a visitor to install it, connect to it, embed it or read the
 results. Success: a first-time visitor can say what Crane is, why it is credible, and what to do next.
 
-Crane itself (github.com/zig-whatwg/crane, MIT): a headless web platform engine written in Zig - "the
+Crane itself (github.com/crane-casa/crane, MIT): a headless web platform engine written in Zig - "the
 browser, minus the pixels". DOM, the HTML parser, the CSS cascade and computed style, Fetch with HTTP/1.1
 and HTTP/2, WebSockets, Service Workers, IndexedDB, Web Storage, WebCrypto, Streams, the accessibility
 tree and HTML's event loop, on V8 15.7 (Chrome 157's), with the Chrome DevTools Protocol and a built-in
@@ -60,12 +60,12 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   (optional debug info: .dSYM on macOS, .debug on Linux); and a separate `libcrane-<tag>` release with
   `libcrane-<tag>-<target>.tar.gz` (self-contained `lib/libcrane.a`, `lib/crane-link.txt`, `lib/crane_snapshot.bin`,
   `include/crane.h`; Crane issue #116 closed 2026-12-08).
-- Install (since 0.1): the same line installs the latest release (`~/.crane/release/<tag>/`, linking `~/.local/bin/crane`; `--version vX.Y.Z` pins one), then `crane --version`; `--channel nightly` installs a nightly beside it as `crane-nightly`. Before 0.1 (the user, 2026-12-04; README since 2026-12-03): one line, `curl -fsSL https://raw.githubusercontent.com/zig-whatwg/crane/main/install | bash`, then `crane-nightly --version`. The installer picks the newest nightly for the machine, checks SHA256SUMS, unpacks into `~/.crane/nightly/<tag>/` and links `~/.local/bin/crane-nightly`; options after `bash -s --` (`--version`, `--bin-dir`, `--modify-path`, `--list`, `--rollback`, `--uninstall`). Nightlies install as `crane-nightly`, a release (none yet) as `crane`; they never share a name. Installation must be one of the first things a visitor sees (the user, 2026-12-04).
+- Install (since 0.1): the same line installs the latest release (`~/.crane/release/<tag>/`, linking `~/.local/bin/crane`; `--version vX.Y.Z` pins one), then `crane --version`; `--channel nightly` installs a nightly beside it as `crane-nightly`. Before 0.1 (the user, 2026-12-04; README since 2026-12-03): one line, `curl -fsSL https://raw.githubusercontent.com/crane-casa/crane/main/install | bash`, then `crane-nightly --version`. The installer picks the newest nightly for the machine, checks SHA256SUMS, unpacks into `~/.crane/nightly/<tag>/` and links `~/.local/bin/crane-nightly`; options after `bash -s --` (`--version`, `--bin-dir`, `--modify-path`, `--list`, `--rollback`, `--uninstall`). Nightlies install as `crane-nightly`, a release (none yet) as `crane`; they never share a name. Installation must be one of the first things a visitor sees (the user, 2026-12-04).
 - Use: `crane-nightly [url]` (a release: `crane [url]`) starts a daemon - CDP on 127.0.0.1:9222, MCP on 127.0.0.1:9223/mcp (or stdio with
   `--mcp`); Playwright `chromium.connectOverCDP`, Puppeteer `connect({browserURL})`, or crane as the
   `executablePath`; `claude mcp add crane -- crane --mcp`; Zig `zig fetch --save
-  git+https://github.com/zig-whatwg/crane#main` and the C ABI.
-- Evidence lives at https://zig-whatwg.github.io/crane/ (WPT), /frameworks/, /performance/, /mcp/,
+  git+https://github.com/crane-casa/crane#main` and the C ABI.
+- Evidence lives at https://crane-casa.github.io/crane/ (WPT), /frameworks/, /performance/, /mcp/,
   regenerated with every run. crane-www links to it and must never restate a figure without its date
   and source.
 - Development is public and agent-driven: AGENTS.md is the rulebook for people and agents alike; work

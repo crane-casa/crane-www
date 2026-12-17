@@ -9,7 +9,7 @@ undefined: 339 undefined `v8::` symbols (e.g. `v8::Uint8Array::New`, `v8::StackT
 `engine.link(...)`; a Zig static library records but does not absorb its link inputs.
 Consequence for the site: a C program cannot link the nightly's libcrane.a alone; it also needs the V8 15.7.112.43
 static archive and Crane's other C dependencies. The supported embedding path is the Zig package
-(`zig fetch --save git+https://github.com/zig-whatwg/crane#main` with `-Dv8-dir=<unpacked V8 archive>`), which links
+(`zig fetch --save git+https://github.com/crane-casa/crane#main` with `-Dv8-dir=<unpacked V8 archive>`), which links
 everything. (Possible Crane issue: ship a self-contained libcrane.a, or document the link line.)
 
 ## 2. Playwright and Puppeteer over CDP without layout

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var doc = document;
-  var REPO = "https://api.github.com/repos/zig-whatwg/crane";
+  var REPO = "https://api.github.com/repos/crane-casa/crane";
 
   // One polite status region for every announcement (Copy, mostly).
   var status = doc.createElement("p");

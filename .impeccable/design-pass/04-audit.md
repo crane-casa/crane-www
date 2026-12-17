@@ -164,7 +164,7 @@ warnings and 23 advisories, all verified as false positives or as symptoms of fi
   (`/assets/weekly/...`), 1059, 1074 (`/get-started/...`), `href="/"` on the brand.
 - **Category**: Implementation Integrity
 - **Impact**: PRODUCT.md leaves the deploy target open and names GitHub Pages. A project page there
-  (`zig-whatwg.github.io/crane-www/`) would lose its fonts, covers, favicon and every Get started link. A custom domain
+  (`crane-casa.github.io/crane-www/`) would lose its fonts, covers, favicon and every Get started link. A custom domain
   or an org root works.
 - **Recommendation**: Decide the host before the port, or use document-relative URLs (`assets/...`,
   `get-started/`) so either works.

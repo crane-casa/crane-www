@@ -303,7 +303,7 @@ This is the strongest model here for a long page.
    and TigerBeetle: "nightly-2026-12-03 · pre-0.1 · checked against SHA256SUMS". At 1440 it should sit above
    y=600, and inside the first 844 px on mobile (Bun manages this). Today, at 1440, Crane's "Install the nightly"
    heading sits at about y=680 and the command box at about y=710-775. Its explanation runs to about y=870, the
-   foot of the screen, and the command is clipped inside its box ("…/zig-whatwg/cr").
+   foot of the screen, and the command is clipped inside its box ("…/crane-casa/cr").
 
 2. **Put the four uses straight under the hero as four equal doors, each with one command.**
    Model it on Playwright's Test/CLI/MCP row and Rust's "Build it in Rust". Use four columns at desktop and one
