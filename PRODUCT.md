@@ -119,7 +119,7 @@ your project →"; footer: "Crane consulting: DockYard →".
 
 ## Media
 
-- Crane Weekly (the user's weekly video series): playlist https://www.youtube.com/playlist?list=PLP0yDTwEK-aI ; seven episodes as of 2026-12-10 (Ep 1 dpp-nEZfR5M "What six weeks built", Ep 2 f8Pcc0NqjPE "Deterministic tests", Ep 3 jSwhRgzCNig "The memory diet", Ep 4 n0LcDh2_oNU "Past 1.9 million", Ep 5 gnBaNBQpPug "Unblocked", Ep 6 6I92EVW68qY "Audit week", Ep 7 8dFBcDTbVhQ "Hardening", 3-10 Dec 2026); covers in ~/projects/crane_explainer/videos/crane-weekly-0N-*/thumbnail.png. Videos play inline on the site, never redirecting (the user, 2026-12-04).
+- Crane Weekly (the user's weekly video series): playlist https://www.youtube.com/playlist?list=PLP0yDTwEK-aI ; eight episodes as of 2026-12-17 (Ep 1 dpp-nEZfR5M "What six weeks built", Ep 2 f8Pcc0NqjPE "Deterministic tests", Ep 3 jSwhRgzCNig "The memory diet", Ep 4 n0LcDh2_oNU "Past 1.9 million", Ep 5 gnBaNBQpPug "Unblocked", Ep 6 6I92EVW68qY "Audit week", Ep 7 8dFBcDTbVhQ "Hardening", 3-10 Dec 2026, Ep 8 N81rTUy8RpY "Crane 0.1", 10-17 Dec 2026); covers in ~/projects/crane_explainer/videos/crane-weekly-0N-*/thumbnail.png. Videos play inline on the site, never redirecting (the user, 2026-12-04).
 - An overview video of what Crane is and its goals is "Crane Intro", https://youtu.be/QjbuYSkM1QU (published 2026-12-04).
 - Roadmap content comes from docs/roadmap.toml (0.1 requirements, 0.2 items, later), shown dated.
 
