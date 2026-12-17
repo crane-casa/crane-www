@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crane-casa.github.io/crane-www/sitemap.xml
+Sitemap: https://crane.casa/sitemap.xml

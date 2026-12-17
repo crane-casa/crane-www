@@ -1,7 +1,7 @@
 # crane-www
 
 The website of [Crane](https://github.com/crane-casa/crane), a headless web platform engine written in Zig: "the
-browser, minus the pixels". It is published at <https://crane-casa.github.io/crane-www/>.
+browser, minus the pixels". It is published at <https://crane.casa/>.
 
 Three pages and a not-found page, hand-written HTML with one stylesheet and one small script, no build step and no
 Node toolchain:

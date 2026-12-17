@@ -16,6 +16,9 @@ Deploy target (the user, 2026-12-04): GitHub Pages for now, as a project site (t
 results site already owns crane-casa.github.io/crane/). So every link is relative and works under any subpath, and the
 deploy publishes only the site's own files (never .impeccable/, PRODUCT.md, DESIGN.md or mockups). Custom domain: later.
 
+- Domain (the user, 2026-12-17): https://crane.casa (Namecheap DNS: GitHub Pages A/AAAA records on the apex, www CNAME to
+  crane-casa.github.io, domain verified for the crane-casa org). The bare domain is canonical; www redirects to it.
+
 ## Users
 
 Evaluators of all kinds (the user, 2026-12-03): engineers, companies and embedders deciding whether Crane
