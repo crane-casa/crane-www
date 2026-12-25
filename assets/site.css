@@ -200,7 +200,7 @@ time { font-variant-numeric: tabular-nums lining-nums; }
 .js .install.tabbed .what { display: none; }
 .chan button {
   appearance: none; margin: 0; border: 0; border-left: 1px solid var(--rule-strong); background: transparent; color: var(--ink-2);
-  font: 650 var(--fs-ui)/1 var(--sans); padding: 0 var(--s-3); min-height: 34px; cursor: pointer;
+  font: 650 var(--fs-ui)/1 var(--sans); padding: 9px var(--s-3); min-height: 34px; cursor: pointer;
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 .chan button:first-child { border-left: 0; }
