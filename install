@@ -1,0 +1,26 @@
+#!/bin/sh
+# Crane's installer, served at https://crane.casa/install:
+#
+#   curl -fsSL https://crane.casa/install | bash
+#   curl -fsSL https://crane.casa/install | bash -s -- [options]    (--help lists them)
+#
+# This file only fetches and runs the installer kept in Crane's repository, the current one on main:
+# https://github.com/crane-casa/crane/blob/main/install
+# Options pass through to it unchanged. https://crane.casa/install-nightly does the same with --channel nightly.
+
+set -eu
+
+# Everything runs from main, so a download cut short runs nothing.
+main() {
+	url=https://raw.githubusercontent.com/crane-casa/crane/main/install
+	tmp=$(mktemp "${TMPDIR:-/tmp}/crane-install.XXXXXX")
+	trap 'rm -f "$tmp"' EXIT
+	trap 'exit 130' HUP INT TERM
+	curl -fsSL -o "$tmp" "$url" || {
+		echo "crane.casa/install: could not download $url" >&2
+		exit 1
+	}
+	"${BASH:-sh}" "$tmp" "$@"
+}
+
+main "$@"

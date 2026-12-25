@@ -1,0 +1,27 @@
+#!/bin/sh
+# Crane's nightly installer, served at https://crane.casa/install-nightly:
+#
+#   curl -fsSL https://crane.casa/install-nightly | bash
+#   curl -fsSL https://crane.casa/install-nightly | bash -s -- [options]    (--help lists them)
+#
+# This file only fetches and runs the installer kept in Crane's repository, the current one on main:
+# https://github.com/crane-casa/crane/blob/main/install
+# It passes --channel nightly, then the options given here: the newest nightly of main, as crane-nightly, installs
+# beside a release and never replaces it. https://crane.casa/install installs the release.
+
+set -eu
+
+# Everything runs from main, so a download cut short runs nothing.
+main() {
+	url=https://raw.githubusercontent.com/crane-casa/crane/main/install
+	tmp=$(mktemp "${TMPDIR:-/tmp}/crane-install.XXXXXX")
+	trap 'rm -f "$tmp"' EXIT
+	trap 'exit 130' HUP INT TERM
+	curl -fsSL -o "$tmp" "$url" || {
+		echo "crane.casa/install-nightly: could not download $url" >&2
+		exit 1
+	}
+	"${BASH:-sh}" "$tmp" --channel nightly "$@"
+}
+
+main "$@"
