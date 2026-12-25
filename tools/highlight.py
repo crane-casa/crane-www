@@ -14,7 +14,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "get-started/index.html", "releases/0.1/index.html"]
+PAGES = ["index.html", "get-started/index.html", "releases/0.2/index.html", "releases/0.1/index.html"]
 TOKEN_CLASSES = ("t-kw", "t-str", "t-num", "t-cm", "t-fn", "t-key", "t-fl", "t-var", "t-op",
                  "kw", "str", "cm")  # the last three are the hand-written classes this tool replaces
 

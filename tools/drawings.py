@@ -31,15 +31,15 @@ def poly(points, closed=True):
 CX, W, H, T, GAP, Y0 = 266, 205, 102, 18, 84, 24
 VIEW_W = 830
 PARTS = [
-    ("Pixels", "layout and paint · not in 0.1", True, "", "pixels"),
+    ("Pixels", "paint · not in 0.2", True, "", "pixels"),
     ("CDP and MCP", ":9222 · :9223/mcp", False, "g-proto", "ports"),
     ("Accessibility tree", "ARIA · HTML-AAM · accname", False, "g-run", "a11y"),
     ("Event loop", "tasks · microtasks · timers", False, "g-run", "loop"),
     ("Networking", "Fetch · HTTP/2 · WebSockets", False, "g-net", "net"),
     ("Workers and storage", "service workers · IndexedDB", False, "g-net", "store"),
-    ("CSS", "cascade · computed style", False, "g-doc", "css"),
+    ("CSS", "cascade · computed style · layout", False, "g-doc", "css"),
     ("DOM and HTML", "nodes · events · parser", False, "g-doc", "dom"),
-    ("V8 15.7", "JavaScript · ICU · Temporal", False, "g-eng", "chip"),
+    ("V8 16.0", "JavaScript · ICU · Temporal", False, "g-eng", "chip"),
 ]
 N = len(PARTS)
 
@@ -145,7 +145,7 @@ def fig1():
     height = Y0 + (N - 1) * GAP + 2 * H + T + 12
     names = ", ".join(f"{i + 1} {name}" for i, (name, *_rest) in enumerate(PARTS))
     out = [f'<svg class="exploded" viewBox="10 0 {CX + W + 46 + 26 - 10} {height}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-title">',
-           f'  <title id="fig1-title">Crane\'s parts pulled apart as nine stacked plates, numbered as in the list beside it ({names}); Pixels, at the top, is drawn as an empty dashed outline because 0.1 has no layout.</title>',
+           f'  <title id="fig1-title">Crane\'s parts pulled apart as nine stacked plates, numbered as in the list beside it ({names}); Pixels, at the top, is drawn as an empty dashed outline because Crane paints nothing.</title>',
            '  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>',
            f'  <path class="axis" d="M{CX} 4 V{height-4}"/>']
     for i in reversed(range(N)):
@@ -203,6 +203,7 @@ def caption_under(I, u, v, z, text, sub=None):
 FIGURES = {
     "index.html": {"fig1": fig1},
     "get-started/index.html": {},
+    "releases/0.2/index.html": {},
     "releases/0.1/index.html": {},
 }
 STAMPED = list(FIGURES) + ["404.html"]

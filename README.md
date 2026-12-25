@@ -3,14 +3,15 @@
 The website of [Crane](https://github.com/crane-casa/crane), a headless web platform engine written in Zig: "the
 browser, minus the pixels". It is published at <https://crane.casa/>.
 
-Three pages and a not-found page, hand-written HTML with one stylesheet and one small script, no build step and no
+Four pages and a not-found page, hand-written HTML with one stylesheet and one small script, no build step and no
 Node toolchain:
 
 | Path | What it is |
 | :--- | :--- |
 | `index.html` | The home page: what Crane is, the one-line install, four ways to use it, the published figures, the spec beside the code, the parts, the roadmap, Crane Weekly |
 | `get-started/index.html` | Install, run, MCP, CDP, Zig and C, the limits, building from source, reporting a bug |
-| `releases/0.1/index.html` | The 0.1 release: what it ships, the 0.1 gate, memory and time, downloads, releases and nightlies, what is next |
+| `releases/0.2/index.html` | The 0.2 release: what is new, what to know before upgrading, what it ships, the gate, memory and time, downloads, what is next |
+| `releases/0.1/index.html` | The 0.1 release, as it was; it names the newer one |
 | `404.html` | Served by GitHub Pages for any missing path |
 | `install`, `install-nightly` | Served as `crane.casa/install` and `crane.casa/install-nightly`: each downloads the current installer from crane-casa/crane `main` and runs it (the nightly with `--channel nightly`), since Pages cannot redirect. `sh tools/test_install.sh` tests them |
 | `assets/site.css`, `assets/site.js` | The one stylesheet and the one script; every page reads without the script |
@@ -41,7 +42,7 @@ per page, and `tools/facts.py` rewrites them from their sources with the date of
 | :--- | :--- |
 | `wpt` | The WPT results page: subtests, files and the 0.1 gate |
 | `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, and the dates of those runs |
-| `perf` | The performance page (the Linux series, round 14L on): steady memory, instructions and wall time beside each browser, the host, the round and its date; Safari, measured weekly on macOS, is linked, not mixed in |
+| `perf` | The performance page (the Linux series, in its own units since round 26L): the memory of a typical page, the time and the instructions of all tests, for Crane and each browser, in how many tests Crane is slower than Chrome, the host, the round and its date; Safari, measured weekly on macOS, is linked, not mixed in |
 | `read` | The date the figures were copied (written only when all three above were fetched) |
 
 ```bash
@@ -64,7 +65,7 @@ from the box label the first time), then `python3 tools/drawings.py` to restamp 
 
 ## Announcing a release
 
-`releases/0.1/index.html` is the pattern. For a new release `<x.y>`:
+`releases/0.2/index.html` is the pattern. For a new release `<x.y>`:
 
 1. Copy it to `releases/<x.y>/index.html` and change the version, the tags (`v<x.y.z>`, `libcrane-v<x.y.z>`), the links
    and what the release ships.

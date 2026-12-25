@@ -29,7 +29,7 @@ jobs:
           cp favicon* icon-*.png _site/
           # Fail when a page refers to a local file that did not make it into the artifact.
           missing=0
-          for page in _site/index.html _site/get-started/index.html _site/releases/0.1/index.html _site/404.html; do
+          for page in _site/index.html _site/get-started/index.html _site/releases/0.2/index.html _site/releases/0.1/index.html _site/404.html; do
             dir=$(dirname "$page")
             for ref in $(grep -oE '(href|src)="[^"]*"' "$page" | sed -E 's/^(href|src)="//; s/"$//; s/[?#].*$//' | sort -u); do
               case "$ref" in ""|/*|*:*) continue ;; esac

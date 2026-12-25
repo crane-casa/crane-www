@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started with Crane</title>
-<meta name="description" content="Install Crane 0.1 in one line, then run it, give it to an AI agent over MCP, drive it from Playwright or Puppeteer, or embed it in Zig or C: every path, its limits, and what to do when something fails.">
+<meta name="description" content="Install Crane 0.2 in one line, then run it, give it to an AI agent over MCP, drive it from Playwright or Puppeteer, or embed it in Zig or C: every path, its limits, and what to do when something fails.">
 <meta name="theme-color" content="#16171a">
 <link rel="canonical" href="https://crane.casa/get-started/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Crane">
 <meta property="og:title" content="Get started with Crane">
-<meta property="og:description" content="Install Crane 0.1 in one line, then the four paths: the CLI, MCP for AI agents, CDP for Playwright and Puppeteer, and Zig or C.">
+<meta property="og:description" content="Install Crane 0.2 in one line, then the four paths: the CLI, MCP for AI agents, CDP for Playwright and Puppeteer, and Zig or C.">
 <meta property="og:url" content="https://crane.casa/get-started/">
 <meta property="og:image" content="https://crane.casa/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Crane's mark, three stacked plates with the top one dashed, beside the line: The browser, minus the pixels.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Get started with Crane">
-<meta name="twitter:description" content="Install Crane 0.1 in one line, then the four paths: the CLI, MCP, CDP and Zig or C.">
+<meta name="twitter:description" content="Install Crane 0.2 in one line, then the four paths: the CLI, MCP, CDP and Zig or C.">
 <meta name="twitter:image" content="https://crane.casa/assets/og.png">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -89,7 +89,7 @@
     <div class="wrap">
       <h1>Get started</h1>
       <p class="lede">Install, then pick a path: run it, an AI agent, Playwright or Puppeteer, Zig or C.</p>
-      <p class="status"><span><a href="../releases/0.1/">Crane 0.1.0</a> · <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v0.1.0">release notes<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64</span></p>
+      <p class="status"><span><a href="../releases/0.2/">Crane 0.2.0</a> · <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v0.2.0">release notes<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64</span></p>
     </div>
   </div>
 
@@ -107,6 +107,7 @@
           <li class="sub"><a href="#quarantine">macOS quarantine</a></li>
           <li class="sub"><a href="#archive">What is in the archive</a></li>
           <li><a href="#cli">Run it</a></li>
+          <li class="sub"><a href="#dump">A page as Markdown</a></li>
           <li><a href="#mcp">AI agents, over MCP</a></li>
           <li><a href="#cdp">Playwright and Puppeteer</a></li>
           <li><a href="#zig">Zig and C</a></li>
@@ -121,9 +122,9 @@
       <section aria-labelledby="install">
         <h2 id="install">Install</h2>
                 <div class="install">
-          <div class="box-head"><span class="what">Install Crane 0.1</span><span class="plat">Release <code>v0.1.0</code> · macOS and Linux</span><button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://crane.casa/install | bash
+          <div class="box-head"><span class="what">Install Crane 0.2</span><span class="plat">Release <code>v0.2.0</code> · macOS and Linux</span><button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://crane.casa/install | bash
 crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button></div>
-          <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.1.0 (&lt;commit&gt;)</span></code></pre>
+          <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.2.0 (&lt;commit&gt;)</span></code></pre>
         </div>
         <p><code>crane.casa/install</code> downloads the current <a class="ext" href="https://github.com/crane-casa/crane/blob/main/install">installer<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> from Crane's repository and runs it. It installs the latest release: it checks the archive against the release's <code>SHA256SUMS.txt</code>, unpacks it into <code>~/.crane/release/&lt;tag&gt;/</code> and links <code>~/.local/bin/crane</code>. Nightlies install beside it as <code>crane-nightly</code>: see <a href="#nightly">Nightlies</a>.</p>
 
@@ -131,7 +132,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         <p>Options go after <code>bash -s --</code>.</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="curl -fsSL https://crane.casa/install | bash -s -- --list"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span> <span class="nw">https://crane.casa/install</span> <span class="t-op">|</span> <span class="t-fn">bash</span> <span class="t-fl">-s</span> -- <span class="t-fl">--list</span></span></code></pre></div>
         <dl class="opts">
-          <div><dt>--version &lt;tag&gt;</dt><dd>Installs that release (<code>v0.1.0</code>) instead of the latest.</dd></div>
+          <div><dt>--version &lt;tag&gt;</dt><dd>Installs that release (<code>v0.2.0</code>) instead of the latest.</dd></div>
           <div><dt>--channel nightly</dt><dd>Installs the newest nightly of <code>main</code> instead: <a href="#nightly">Nightlies</a>.</dd></div>
           <div><dt>--bin-dir &lt;dir&gt;</dt><dd>Links somewhere other than <code>~/.local/bin</code>.</dd></div>
           <div><dt>--modify-path</dt><dd>Adds <code>~/.local/bin</code> to your PATH.</dd></div>
@@ -147,14 +148,14 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
 
         <h3 id="by-hand">By hand</h3>
         <p>Download, check, unpack, link.</p>
-        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the commands" data-copy="tag=v0.1.0 target=macos-arm64
+        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the commands" data-copy="tag=v0.2.0 target=macos-arm64
 curl -fLO https://github.com/crane-casa/crane/releases/download/$tag/crane-$tag-$target.tar.gz
 curl -fLO https://github.com/crane-casa/crane/releases/download/$tag/SHA256SUMS.txt
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 tar -xzf crane-$tag-$target.tar.gz
 mkdir -p ~/.local/bin
 ln -sf &quot;$PWD/crane-$tag-$target/bin/crane&quot; ~/.local/bin/crane
-crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># your target: linux-x86_64, linux-arm64, macos-arm64 or macos-x86_64</span><span class="ln"><span class="t-key">tag</span>=v0.1.0 <span class="t-key">target</span>=macos-arm64</span><span class="ln"><span class="t-fn">curl</span> <span class="t-fl">-fLO</span> <span class="nw">https://github.com</span><wbr><span class="nw">/crane-casa</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/<span class="t-var">$tag</span></span><wbr><span class="nw">/crane-<span class="t-var">$tag</span>-<span class="t-var">$target</span>.tar.gz</span></span><span class="ln"><span class="t-fn">curl</span> <span class="t-fl">-fLO</span> <span class="nw">https://github.com</span><wbr><span class="nw">/crane-casa</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/<span class="t-var">$tag</span></span><wbr><span class="nw">/SHA256SUMS.txt</span></span><span class="ln c"># Linux: sha256sum -c --ignore-missing SHA256SUMS.txt</span><span class="ln"><span class="t-fn">shasum</span> <span class="t-fl">-a</span> 256 <span class="t-fl">-c</span> <span class="t-fl">--ignore-missing</span> SHA256SUMS.txt</span><span class="ln"><span class="t-fn">tar</span> <span class="t-fl">-xzf</span> crane-<span class="t-var">$tag</span>-<span class="t-var">$target</span>.tar.gz</span><span class="ln"><span class="t-fn">mkdir</span> <span class="t-fl">-p</span> ~/.local/bin</span><span class="ln"><span class="t-fn">ln</span> <span class="t-fl">-sf</span> <span class="t-str">"$PWD/crane-$tag-$target/bin/crane"</span> ~/.local/bin/crane</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span></code></pre></div>
+crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># your target: linux-x86_64, linux-arm64, macos-arm64 or macos-x86_64</span><span class="ln"><span class="t-key">tag</span>=v0.2.0 <span class="t-key">target</span>=macos-arm64</span><span class="ln"><span class="t-fn">curl</span> <span class="t-fl">-fLO</span> <span class="nw">https://github.com</span><wbr><span class="nw">/crane-casa</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/<span class="t-var">$tag</span></span><wbr><span class="nw">/crane-<span class="t-var">$tag</span>-<span class="t-var">$target</span>.tar.gz</span></span><span class="ln"><span class="t-fn">curl</span> <span class="t-fl">-fLO</span> <span class="nw">https://github.com</span><wbr><span class="nw">/crane-casa</span><wbr><span class="nw">/crane</span><wbr><span class="nw">/releases</span><wbr><span class="nw">/download</span><wbr><span class="nw">/<span class="t-var">$tag</span></span><wbr><span class="nw">/SHA256SUMS.txt</span></span><span class="ln c"># Linux: sha256sum -c --ignore-missing SHA256SUMS.txt</span><span class="ln"><span class="t-fn">shasum</span> <span class="t-fl">-a</span> 256 <span class="t-fl">-c</span> <span class="t-fl">--ignore-missing</span> SHA256SUMS.txt</span><span class="ln"><span class="t-fn">tar</span> <span class="t-fl">-xzf</span> crane-<span class="t-var">$tag</span>-<span class="t-var">$target</span>.tar.gz</span><span class="ln"><span class="t-fn">mkdir</span> <span class="t-fl">-p</span> ~/.local/bin</span><span class="ln"><span class="t-fn">ln</span> <span class="t-fl">-sf</span> <span class="t-str">"$PWD/crane-$tag-$target/bin/crane"</span> ~/.local/bin/crane</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span></code></pre></div>
         <p>The startup snapshot is compiled into <code>crane</code>, so the link can point at the binary from anywhere.</p>
 
         <h3 id="nightly">Nightlies</h3>
@@ -172,9 +173,9 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
         <table class="table">
           <thead><tr><th scope="col">Archive</th><th scope="col">Holds</th><th scope="col">For</th></tr></thead>
           <tbody>
-            <tr><td><code>crane-v0.1.0-&lt;target&gt;.tar.gz</code></td><td><code>bin/crane</code> (the snapshot compiled in), licences, <code>BUILD_INFO.txt</code></td><td>Running Crane</td></tr>
-            <tr><td><code>crane-v0.1.0-&lt;target&gt;-symbols.tar.gz</code></td><td><code>bin/crane.dSYM</code> (macOS) or <code>bin/crane.debug</code> (Linux)</td><td>Source lines in crash traces. Optional: unpack beside the binary</td></tr>
-            <tr><td><code>libcrane-v0.1.0-&lt;target&gt;.tar.gz</code></td><td><code>lib/libcrane.a</code> (the snapshot inside), <code>lib/crane-link.txt</code>, <code>include/crane.h</code></td><td>Linking Crane into a C program (its own <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/libcrane-v0.1.0">libcrane release<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>)</td></tr>
+            <tr><td><code>crane-v0.2.0-&lt;target&gt;.tar.gz</code></td><td><code>bin/crane</code> (the snapshot compiled in), licences, <code>BUILD_INFO.txt</code></td><td>Running Crane</td></tr>
+            <tr><td><code>crane-v0.2.0-&lt;target&gt;-symbols.tar.gz</code></td><td><code>bin/crane.dSYM</code> (macOS) or <code>bin/crane.debug</code> (Linux)</td><td>Source lines in crash traces. Optional: unpack beside the binary</td></tr>
+            <tr><td><code>libcrane-v0.2.0-&lt;target&gt;.tar.gz</code></td><td><code>lib/libcrane.a</code> (the snapshot inside), <code>lib/crane-link.txt</code>, <code>include/crane.h</code></td><td>Linking Crane into a C program (its own <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/libcrane-v0.2.0">libcrane release<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>)</td></tr>
           </tbody>
         </table>
         <p>Targets: <code>linux-x86_64</code> and <code>linux-arm64</code> (glibc 2.31+), <code>macos-arm64</code> and <code>macos-x86_64</code> (macOS 13+). A nightly's archives are named the same way with its <code>nightly-YYYY-MM-DD</code> tag, and hold <code>bin/crane-nightly</code>.</p>
@@ -189,7 +190,7 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
             <div class="box-head"><span class="what">What it prints</span><span class="plat">a real run of a nightly, 4 Dec 2026</span></div>
             <ol class="tx"><li class="cmd"><code>$ crane-nightly http://127.0.0.1:8799/p.html</code></li><li><code>crane-nightly <var>YYYY-MM-DD</var> (<var>commit</var>)</code><span class="tx-n" aria-hidden="true">1</span></li><li><code>DevTools listening on ws://127.0.0.1:9222/devtools/browser/5F96…</code><span class="tx-n" aria-hidden="true">2</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-n" aria-hidden="true">3</span></li><li><code>MCP bearer token: faef12d8…85b5cf</code><span class="tx-n" aria-hidden="true">3</span></li><li class="dim"><code>Press Ctrl-C to stop.</code></li><li><code>Navigating to http://127.0.0.1:8799/p.html</code><span class="tx-n" aria-hidden="true">4</span></li><li><code>Navigated to http://127.0.0.1:8799/p.html (200)</code></li><li><code>[console.log] hello from the page</code></li><li><code>Navigated to http://127.0.0.1:8799/p.html#next (same-document)</code></li><li><code>[console.warn] navigated in-page</code></li><li><code>[rejection] Uncaught (in promise) Error: demo rejection</code></li><li class="dim"><code>    at http://127.0.0.1:8799/p.html:1:207</code></li><li class="cmd"><code>^C</code></li><li><code>Received SIGINT, shutting down...</code><span class="tx-n" aria-hidden="true">5</span></li><li><code>MCP server stopped</code></li><li><code>CDP server stopped</code></li></ol>
             <ol class="tx-key">
-              <li><span><b>Version.</b> The release prints <code>crane 0.1.0 (<var>commit</var>)</code>. Quote it in a bug report.</span></li>
+              <li><span><b>Version.</b> The release prints <code>crane 0.2.0 (<var>commit</var>)</code>. Quote it in a bug report.</span></li>
               <li><span><b>CDP.</b> Point Playwright or Puppeteer here.</span></li>
               <li><span><b>MCP.</b> Agents connect here with the token.</span></li>
               <li><span><b>The page.</b> Navigations, <code>console.*</code>, errors.</span></li>
@@ -199,6 +200,13 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
         <p><code>--help</code> lists every switch.</p>
         <p>Port in use (another Crane, or Chrome)? <code>0</code> picks a free port and prints it.</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the command" data-copy="crane --remote-debugging-port=0 --mcp-port=0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the command</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--remote-debugging-port=</span>0 <span class="t-fl">--mcp-port=</span>0</span></code></pre></div>
+
+        <h3 id="dump">A page as HTML, Markdown or links</h3>
+        <p>Crane loads the page, waits, prints it and ends. Nothing listens on a port.</p>
+        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the commands" data-copy="crane --dump-dom https://example.com
+crane --html-dump=markdown --html-markdown-mode=fit https://example.com
+crane --html-dump=markdown,links --json https://example.com https://example.org"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># the document, as Chrome's headless --dump-dom</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--dump-dom</span> https://example.com</span><span class="ln c"># what the page shows, without its menus and footers</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--html-dump=</span>markdown <span class="t-fl">--html-markdown-mode=</span>fit https://example.com</span><span class="ln c"># several pages, one JSON object each</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--html-dump=</span>markdown,links <span class="t-fl">--json</span> https://example.com https://example.org</span></code></pre></div>
+        <p><code>--wait-until=networkidle</code>, <code>--wait-selector</code> and <code>--timeout</code> say when a page is ready. Every switch: <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/docs/cli.md">docs/cli.md<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
       </section>
 
       <section aria-labelledby="mcp">
@@ -236,8 +244,8 @@ args = [&quot;--mcp&quot;]"><svg class="icon i-copy" aria-hidden="true"><use hre
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the commands" data-copy="crane --mcp-token-file=&quot;$HOME/.config/crane/mcp-token&quot;
 claude mcp add --transport http crane http://127.0.0.1:9223/mcp --header &quot;Authorization: Bearer $(cat &quot;$HOME/.config/crane/mcp-token&quot;)&quot;"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--mcp-token-file=</span><span class="t-str">"$HOME/.config/crane/mcp-token"</span></span><span class="ln c"># then, in Claude Code</span><span class="ln"><span class="t-fn">claude</span> mcp add <span class="t-fl">--transport</span> http crane <span class="nw">http://127.0.0.1:9223</span><wbr><span class="nw">/mcp</span> <span class="t-fl">--header</span> <span class="t-str">"Authorization: Bearer $(cat "</span><span class="t-var">$HOME</span>/.config/crane/mcp-token<span class="t-str">")"</span></span></code></pre></div>
 
-        <h3 id="input">Element input, without layout</h3>
-        <p><code>click</code>, <code>hover</code>, <code>drag</code>, <code>fill</code> and <code>fill_form</code> act on the element a snapshot uid names. <code>clientX</code>/<code>clientY</code> are 0, nothing scrolls into view, and an element hit testing would pass over is refused with the reason. Geometry arrives with approximate layout in 0.2.</p>
+        <h3 id="input">Element input</h3>
+        <p><code>click</code>, <code>hover</code>, <code>drag</code>, <code>fill</code> and <code>fill_form</code> act on the element a snapshot uid names. The pointer goes to the middle of what the viewport shows of it. Something that lies over the element does not take the click, and an element that hit testing would pass over is refused with the reason.</p>
         <p class="back">Case by case: <a class="ext" href="https://crane-casa.github.io/crane/mcp/">the MCP parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </section>
 
@@ -254,14 +262,13 @@ const browser = await puppeteer.connect({ browserURL: &quot;http://127.0.0.1:922
         <p>Or launch it as the browser: <code>executablePath</code> is the binary's full path.</p>
         <div class="code"><div class="box-head"><span class="what">Playwright · launch</span><button class="copy" type="button" data-what="the Playwright launch line" data-copy="const browser = await chromium.launch({ executablePath: &quot;/Users/&lt;you&gt;/.local/bin/crane&quot; });"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Playwright launch line</span></button></div><pre data-lang="js"><code><span class="t-kw">const</span> browser = <span class="t-kw">await</span> chromium.<span class="t-fn">launch</span>({ executablePath: <span class="t-str">"/Users/&lt;you&gt;/.local/bin/crane"</span> });</code></pre></div>
         <div class="code"><div class="box-head"><span class="what">Puppeteer · launch</span><button class="copy" type="button" data-what="the Puppeteer launch line" data-copy="const browser = await puppeteer.launch({ executablePath: &quot;/Users/&lt;you&gt;/.local/bin/crane&quot; });"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Puppeteer launch line</span></button></div><pre data-lang="js"><code><span class="t-kw">const</span> browser = <span class="t-kw">await</span> puppeteer.<span class="t-fn">launch</span>({ executablePath: <span class="t-str">"/Users/&lt;you&gt;/.local/bin/crane"</span> });</code></pre></div>
-        <h3 id="cdp-limits">What works before layout</h3>
-        <p>Tested <time datetime="2026-12-04">4 December 2026</time> against commit <a class="ext" href="https://github.com/crane-casa/crane/commit/11515eab1"><code>11515eab1</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> on macOS arm64. Navigation, evaluation, typing and DOM-level events work. Clicks wait for an element's box, which arrives with <a href="../#roadmap">approximate geometry in 0.2</a>; agents can use MCP's <code>click</code> and <code>fill</code>.</p>
+        <h3 id="cdp-limits">What works</h3>
+        <p>Tried on <time datetime="{{CDP_DATE_ISO}}">{{CDP_DATE}}</time> with <code>v0.2.0</code> on macOS arm64 and Linux x86_64.</p>
         <table class="table">
           <thead><tr><th scope="col">Result</th><th scope="col">Call</th></tr></thead>
           <tbody>
-            <tr><td>Works</td><td>Playwright <code>connectOverCDP</code>, <code>goto</code>, <code>evaluate</code>, <code>pressSequentially</code>, <code>dispatchEvent('click')</code>, <code>fill(…, { force: true })</code>; Puppeteer <code>connect</code>, <code>goto</code>, <code>type</code></td></tr>
-            <tr><td>Times out</td><td>Playwright <code>click</code> and <code>page.fill</code>: they wait for the element to be visible</td></tr>
-            <tr><td>Fails</td><td>Playwright <code>click({ force: true })</code>: “Element is not visible”; Puppeteer <code>click</code>: “not clickable”</td></tr>
+            <tr><td>Works</td><td>Playwright <code>connectOverCDP</code>, <code>launch</code>, <code>goto</code>, <code>click</code>, <code>fill</code>, <code>hover</code>, <code>dragTo</code>, <code>tap</code>, <code>mouse.wheel</code>, <code>boundingBox</code>, <code>on('download')</code>, <code>goBack</code>; Puppeteer <code>connect</code>, <code>launch</code>, <code>goto</code>, <code>click</code>, <code>type</code>, <code>hover</code></td></tr>
+            <tr><td>Fails</td><td><code>screenshot</code> and <code>pdf</code>: Crane draws no pixels</td></tr>
           </tbody>
         </table>
       </section>
@@ -270,13 +277,13 @@ const browser = await puppeteer.connect({ browserURL: &quot;http://127.0.0.1:922
         <span id="embed"></span>
         <h2 id="zig">Zig and C</h2>
         <p>A Zig module (<code>crane</code>) and a thread-safe C ABI (<code>include/crane.h</code>, module <code>crane-c</code>).</p>
-        <div class="note-box"><b>You need</b> Zig <code>0.17.1-dev+77c319a0f0</code> exactly (<a class="ext" href="https://github.com/crane-casa/crane/releases/tag/toolchain-zig-0.17.1-dev.77c319a0f0">builds<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>) and an unpacked V8 15.7.112.43 <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v8-prebuilt-15.7.112.43">prebuilt archive<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>; point <code>-Dv8-dir</code> at it.</div>
-        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/crane-casa/crane#v0.1.0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/crane-casa</span><wbr><span class="nw">/crane#v0.1.0</span></span></code></pre></div>
+        <div class="note-box"><b>You need</b> <a class="ext" href="https://ziglang.org/download/">Zig <code>0.17.1</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> and an unpacked V8 {{V8_VERSION}} <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v8-prebuilt-{{V8_PREBUILT}}">prebuilt archive<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>; point <code>-Dv8-dir</code> at it.</div>
+        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/crane-casa/crane#v0.2.0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/crane-casa</span><wbr><span class="nw">/crane#v0.2.0</span></span></code></pre></div>
         <div class="code"><div class="box-head"><span class="what">build.zig</span><button class="copy" type="button" data-what="the build.zig lines" data-copy="// build.zig
 const crane = b.dependency(&quot;crane&quot;, .{
     .target = target,
     .optimize = optimize,
-    .@&quot;v8-dir&quot; = b.option([]const u8, &quot;v8-dir&quot;, &quot;An unpacked V8 15.7.112.43 archive&quot;) orelse &quot;&quot;,
+    .@&quot;v8-dir&quot; = b.option([]const u8, &quot;v8-dir&quot;, &quot;An unpacked V8 {{V8_VERSION}} archive&quot;) orelse &quot;&quot;,
 });
 exe.root_module.addImport(&quot;crane&quot;, crane.module(&quot;crane&quot;));          // the Zig API
 // or the C ABI: exe.root_module.addImport(&quot;crane_c&quot;, crane.module(&quot;crane-c&quot;));
@@ -284,7 +291,7 @@ exe.root_module.addImport(&quot;crane&quot;, crane.module(&quot;crane&quot;));  
 <span class="t-kw">const</span> crane = b.<span class="t-fn">dependency</span>(<span class="t-str">"crane"</span>, .{
     .<span class="t-key">target</span> = target,
     .<span class="t-key">optimize</span> = optimize,
-    .@<span class="t-str">"v8-dir"</span> = b.<span class="t-fn">option</span>([]<span class="t-kw">const</span> u8, <span class="t-str">"v8-dir"</span>, <span class="t-str">"An unpacked V8 15.7.112.43 archive"</span>) <span class="t-kw">orelse</span> <span class="t-str">""</span>,
+    .@<span class="t-str">"v8-dir"</span> = b.<span class="t-fn">option</span>([]<span class="t-kw">const</span> u8, <span class="t-str">"v8-dir"</span>, <span class="t-str">"An unpacked V8 {{V8_VERSION}} archive"</span>) <span class="t-kw">orelse</span> <span class="t-str">""</span>,
 });
 exe.root_module.<span class="t-fn">addImport</span>(<span class="t-str">"crane"</span>, crane.<span class="t-fn">module</span>(<span class="t-str">"crane"</span>));          <span class="t-cm">// the Zig API</span>
 <span class="t-cm">// or the C ABI: exe.root_module.addImport("crane_c", crane.module("crane-c"));</span>
@@ -308,19 +315,20 @@ defer result.deinit();"><svg class="icon i-copy" aria-hidden="true"><use href="#
 <span class="t-kw">defer</span> result.<span class="t-fn">deinit</span>();</code></pre></div>
         <p><a class="ext" href="https://github.com/crane-casa/crane/tree/main/examples/zig-consumer"><code>examples/zig-consumer/</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> is a complete consumer: <code>zig build test -Dv8-dir=&lt;dir&gt;</code> prints <code>ran 42</code>.</p>
         <h3 id="c-abi">From C</h3>
-        <p>Download the <code>libcrane-v0.1.0-&lt;target&gt;.tar.gz</code> archive from the <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/libcrane-v0.1.0">libcrane release<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>. <code>lib/libcrane.a</code> is self-contained, the engine's startup snapshot inside it: link it with the system libraries in <code>crane-link.txt</code>, and leave <code>snapshot_path</code> unset.</p>
-        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the build commands" data-copy="tag=libcrane-v0.1.0 target=macos-arm64&#10;tar -xzf $tag-$target.tar.gz&#10;cc app.c -I$tag-$target/include $tag-$target/lib/libcrane.a $(cat $tag-$target/lib/crane-link.txt) -o app"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the build commands</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-key">tag</span>=libcrane-v0.1.0 <span class="t-key">target</span>=macos-arm64</span><span class="ln"><span class="t-fn">tar</span> <span class="t-fl">-xzf</span> <span class="t-var">$tag</span>-<span class="t-var">$target</span>.tar.gz</span><span class="ln"><span class="t-fn">cc</span> app.c <span class="t-fl">-I</span><span class="t-var">$tag</span>-<span class="t-var">$target</span>/include <span class="t-var">$tag</span>-<span class="t-var">$target</span>/lib/libcrane.a <span class="t-var">$(cat $tag-$target/lib/crane-link.txt)</span> <span class="t-fl">-o</span> app</span></code></pre></div>
+        <p>Download the <code>libcrane-v0.2.0-&lt;target&gt;.tar.gz</code> archive from the <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/libcrane-v0.2.0">libcrane release<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>. <code>lib/libcrane.a</code> is self-contained, the engine's startup snapshot inside it: link it with the system libraries in <code>crane-link.txt</code>, and leave <code>snapshot_path</code> unset.</p>
+        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the build commands" data-copy="tag=libcrane-v0.2.0 target=macos-arm64&#10;tar -xzf $tag-$target.tar.gz&#10;cc app.c -I$tag-$target/include $tag-$target/lib/libcrane.a $(cat $tag-$target/lib/crane-link.txt) -o app"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the build commands</span></button></div><pre data-lang="shell"><code><span class="ln"><span class="t-key">tag</span>=libcrane-v0.2.0 <span class="t-key">target</span>=macos-arm64</span><span class="ln"><span class="t-fn">tar</span> <span class="t-fl">-xzf</span> <span class="t-var">$tag</span>-<span class="t-var">$target</span>.tar.gz</span><span class="ln"><span class="t-fn">cc</span> app.c <span class="t-fl">-I</span><span class="t-var">$tag</span>-<span class="t-var">$target</span>/include <span class="t-var">$tag</span>-<span class="t-var">$target</span>/lib/libcrane.a <span class="t-var">$(cat $tag-$target/lib/crane-link.txt)</span> <span class="t-fl">-o</span> app</span></code></pre></div>
         <p><a class="ext" href="https://github.com/crane-casa/crane/blob/main/examples/c-consumer/main.c"><code>examples/c-consumer/main.c</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> loads a page and prints <code>ran 42</code>. Every call blocks until the Browser's thread answers.</p>
       </section>
 
       <section aria-labelledby="limits">
         <h2 id="limits">Know the limits</h2>
         <ul class="limits">
-          <li><b>No layout or pixels in 0.1.</b> No screenshots; <code>clientX</code> and <code>clientY</code> are 0. Approximate geometry is first in 0.2, and CDP clicks wait for it.</li>
-          <li><b>Slower than the browsers, smaller in memory:</b> <a href="../#proof-perf">the figures</a>.</li>
+          <li><b>No pixels.</b> No screenshots, and a canvas draws nothing.</li>
+          <li><b>The layout is approximate:</b> <a href="../releases/0.2/#not">what it leaves out</a>.</li>
+          <li><b>Memory and time</b> beside four browsers: <a href="../#proof-perf">the figures</a>.</li>
           <li><b>No built-in media decoders.</b> Decoding audio and video is the host's: a host supplies the decoders through Crane's platform.</li>
           <li><b>WebDriver</b> is built from source (<code>zig build crane-webdriver</code>); the release archives hold <code>crane</code> and <code>libcrane</code>.</li>
-          <li><b>WPT scope:</b> testharness tests and crashtests on the 0.1 worklist; reftests are out.</li>
+          <li><b>WPT scope:</b> testharness tests and crashtests on the worklist; reftests are out.</li>
         </ul>
       </section>
 
@@ -329,13 +337,13 @@ defer result.deinit();"><svg class="icon i-copy" aria-hidden="true"><use href="#
                 <table class="table">
           <thead><tr><th scope="col">Requirement</th><th scope="col"></th></tr></thead>
           <tbody>
-            <tr><td>Zig <code>0.17.1-dev+77c319a0f0</code></td><td><a class="ext" href="https://github.com/crane-casa/crane/releases/tag/toolchain-zig-0.17.1-dev.77c319a0f0">Builds for all four targets<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</td></tr>
-            <tr><td>V8 15.7.112.43 with ICU</td><td>A system or Homebrew V8 will not link. <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v8-prebuilt-15.7.112.43">Prebuilt archives<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>, or build it: <a class="ext" href="https://github.com/crane-casa/crane/blob/main/docs/building-v8.md">docs/building-v8.md<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</td></tr>
+            <tr><td>Zig <code>0.17.1</code></td><td><a class="ext" href="https://ziglang.org/download/">From ziglang.org<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</td></tr>
+            <tr><td>V8 {{V8_VERSION}} with ICU</td><td>A system or Homebrew V8 will not link. <a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v8-prebuilt-{{V8_PREBUILT}}">Prebuilt archives<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>, or build it: <a class="ext" href="https://github.com/crane-casa/crane/blob/main/docs/building-v8.md">docs/building-v8.md<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</td></tr>
             <tr><td>Python 3</td><td>For the WPT server and building V8.</td></tr>
           </tbody>
         </table>
-        <div class="note-box"><b>Never run a bare <code>zig build</code>.</b> Name a step and pass <code>-j2</code>: a bare build needs about 6 GB per artifact.</div>
-        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the build commands" data-copy="zig build crane -j2"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the build commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># with a prebuilt V8 archive unpacked into ~/v8</span><span class="ln"><span class="t-fn">zig</span> build crane-release <span class="t-fl">-j2</span> <span class="t-fl">-Dv8-dir=</span><span class="t-var">$HOME</span>/v8/v8-15.7.112.43-&lt;target<span class="t-op">&gt;</span>-static</span><span class="ln c"># the CLI at -Doptimize</span><span class="ln"><span class="t-fn">zig</span> build crane <span class="t-fl">-j2</span></span><span class="ln c"># libcrane.a and include/crane.h</span><span class="ln"><span class="t-fn">zig</span> build crane-lib-release <span class="t-fl">-j2</span></span><span class="ln c"># unit and integration tests, and every boundary lint</span><span class="ln"><span class="t-fn">zig</span> build test <span class="t-fl">-j2</span></span></code></pre></div>
+        <div class="note-box"><b>Never run a bare <code>zig build</code>.</b> Name a step and pass <code>-j2</code>: a bare build compiles about nineteen programs at once, each with 6 to 20 GB of memory.</div>
+        <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the build commands" data-copy="zig build crane -j2"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the build commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># with a prebuilt V8 archive unpacked into ~/v8</span><span class="ln"><span class="t-fn">zig</span> build crane-release <span class="t-fl">-j2</span> <span class="t-fl">-Dv8-dir=</span><span class="t-var">$HOME</span>/v8/v8-{{V8_PREBUILT}}-&lt;target<span class="t-op">&gt;</span>-static</span><span class="ln c"># the CLI at -Doptimize</span><span class="ln"><span class="t-fn">zig</span> build crane <span class="t-fl">-j2</span></span><span class="ln c"># libcrane.a and include/crane.h</span><span class="ln"><span class="t-fn">zig</span> build crane-lib-release <span class="t-fl">-j2</span></span><span class="ln c"># unit and integration tests, and every boundary lint</span><span class="ln"><span class="t-fn">zig</span> build test <span class="t-fl">-j2</span></span></code></pre></div>
         <p>More in <a class="ext" href="https://github.com/crane-casa/crane#building-from-source">the README<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
       </section>
 
@@ -362,7 +370,7 @@ defer result.deinit();"><svg class="icon i-copy" aria-hidden="true"><use href="#
   <div class="wrap">
     <div class="about">
       <a class="brand" href="../" aria-label="Crane, home"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path class="gap" d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</a>
-      <p>A headless web platform engine written in Zig. Crane 0.1.0, and nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
+      <p>A headless web platform engine written in Zig. Crane 0.2.0, and nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
       <p>Crane consulting: <a href="https://dockyard.com">DockYard<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <div class="actions">
         <a class="btn" href="https://github.com/crane-casa/crane" aria-label="Star Crane on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Star Crane on GitHub<span class="count" data-stars hidden></span></a>
@@ -372,7 +380,7 @@ defer result.deinit();"><svg class="icon i-copy" aria-hidden="true"><use href="#
     </div>
     <div><span class="col-label">Use</span><ul><li><a href="./">Get started</a></li><li><a href="#install">Installer options</a></li><li><a href="#cli">Run it</a></li><li><a href="#mcp">AI agents</a></li><li><a href="#cdp">Playwright and Puppeteer</a></li><li><a href="#zig">Zig and C</a></li><li><a href="#source">Build from source</a></li></ul></div>
     <div><span class="col-label">Evidence</span><ul><li><a href="https://crane-casa.github.io/crane/">WPT results</a></li><li><a href="https://crane-casa.github.io/crane/frameworks/">Frameworks</a></li><li><a href="https://crane-casa.github.io/crane/performance/">Performance</a></li><li><a href="https://crane-casa.github.io/crane/mcp/">MCP parity</a></li></ul></div>
-    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/crane-casa/crane">GitHub</a></li><li><a href="../releases/0.1/">Crane 0.1</a></li><li><a href="https://github.com/crane-casa/crane/releases">Releases</a></li><li><a href="https://github.com/crane-casa/crane/milestones">Milestones</a></li><li><a href="https://github.com/crane-casa/crane/issues">Issues</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
+    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/crane-casa/crane">GitHub</a></li><li><a href="../releases/0.2/">Crane 0.2</a></li><li><a href="https://github.com/crane-casa/crane/releases">Releases</a></li><li><a href="https://github.com/crane-casa/crane/milestones">Milestones</a></li><li><a href="https://github.com/crane-casa/crane/issues">Issues</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
   </div>
 </footer>
 </body>

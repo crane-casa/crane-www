@@ -242,7 +242,7 @@ def render_perf(d):
           <div><p class="num">{esc(crane[1])}</p><p class="lbl">of memory for a typical page</p></div>
           <div><p class="num">{esc(crane[2])}</p><p class="lbl">to run {fmt(d["timed"])} tests once</p></div>
         </div>
-        <p class="slower">Test by test, Crane is slower than Chrome in <a href="{RESULTS}performance/#behind">{fmt(d["slower"][0])} of {fmt(d["slower"][1])}</a>.</p>
+        <p class="slower"><span>Test by test, Crane is slower than Chrome in <a href="{RESULTS}performance/#behind">{fmt(d["slower"][0])} of {fmt(d["slower"][1])}</a>.</span></p>
         <table class="br">
           <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th><th scope="col"><abbr title="Instructions, in billions">Instr.</abbr></th></tr></thead>
           <tbody>

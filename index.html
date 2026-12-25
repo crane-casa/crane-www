@@ -99,20 +99,20 @@
 
     <div class="install tabbed" id="install">
       <div class="box-head">
-        <span class="what">Install Crane 0.1</span>
+        <span class="what">Install Crane 0.2</span>
         <div class="chan" data-tabs="channel" aria-label="Install channel">
-          <button type="button" id="hero-t-release" data-panel="hero-release">Release 0.1</button>
+          <button type="button" id="hero-t-release" data-panel="hero-release">Release 0.2</button>
           <button type="button" id="hero-t-nightly" data-panel="hero-nightly">Nightly</button>
         </div>
-        <span class="plat" data-for="hero-release">Release <code>v0.1.0</code> · macOS and Linux</span>
+        <span class="plat" data-for="hero-release">Release <code>v0.2.0</code> · macOS and Linux</span>
         <span class="plat" data-for="hero-nightly" hidden>Newest build of <code>main</code> · macOS and Linux</span>
         <button class="copy" type="button" data-for="hero-release" data-what="the install commands" data-copy="curl -fsSL https://crane.casa/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
         <button class="copy" type="button" data-for="hero-nightly" data-what="the nightly install commands" data-copy="curl -fsSL https://crane.casa/install-nightly | bash&#10;crane-nightly --version" hidden><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the nightly install commands</span></button>
       </div>
-      <pre data-lang="shell" id="hero-release"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.1.0 (&lt;commit&gt;)</span></code></pre>
+      <pre data-lang="shell" id="hero-release"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.2.0 (&lt;commit&gt;)</span></code></pre>
       <pre data-lang="shell" id="hero-nightly" hidden><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install-nightly</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span><span class="ln c"># installs beside crane, never over it</span></code></pre>
     </div>
-    <p class="status"><span><a href="releases/0.1/">Crane 0.1.0, the first release</a> · <a href="get-started/#nightly">nightlies</a></span><span>macOS 13+ or Linux · arm64 or x86_64</span></p>
+    <p class="status"><span><a href="releases/0.2/">Crane 0.2.0: it knows where things are</a> · <a href="get-started/#nightly">nightlies</a></span><span>macOS 13+ or Linux · arm64 or x86_64</span></p>
     <p class="status">
       <a href="#results">Measured in public<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
       <a href="#built">Built in public by people and AI agents<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -158,7 +158,7 @@
           </div>
           <figure class="transcript compact">
             <div class="box-head"><span class="what">What it prints</span></div>
-            <ol class="tx"><li><code>crane 0.1.0 (<var>commit</var>)</code></li><li><code>DevTools listening on ws://127.0.0.1:9222/…</code><span class="tx-tag">CDP</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-tag">MCP</span></li><li class="dim"><code>…</code></li><li><code>[console.log] hello from the page</code><span class="tx-tag">Page</span></li></ol>
+            <ol class="tx"><li><code>crane 0.2.0 (<var>commit</var>)</code></li><li><code>DevTools listening on ws://127.0.0.1:9222/…</code><span class="tx-tag">CDP</span></li><li><code>MCP listening on http://127.0.0.1:9223/mcp</code><span class="tx-tag">MCP</span></li><li class="dim"><code>…</code></li><li><code>[console.log] hello from the page</code><span class="tx-tag">Page</span></li></ol>
           </figure>
         </div>
       </section>
@@ -186,7 +186,8 @@
           <h3 id="use-cdp-title"><span class="tag">CDP ·</span>Connect the tools you already use</h3>
           <p>Run <code>crane</code>, then connect to <code>127.0.0.1:9222</code> as you would to Chrome.</p>
           <dl class="facts">
-            <div><dt>Not before 0.2</dt><dd>Clicks need <a href="#roadmap">layout</a>. Use MCP's <code>click</code> and <code>fill</code>.</dd></div>
+            <div><dt>Works</dt><dd>Clicks, hovers, drags, touch, scrolling, downloads, by element or by point.</dd></div>
+            <div><dt>Does not</dt><dd>Screenshots: Crane draws no pixels.</dd></div>
           </dl>
           <a class="more" href="get-started/#cdp">What works, and the limits<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -204,15 +205,15 @@
           <h3 id="use-zig-title"><span class="tag">Zig/C ·</span>Crane inside your program</h3>
           <p>A Zig package with a thread-safe C ABI.</p>
           <dl class="facts">
-            <div><dt>Needs</dt><dd>Zig <code>0.17.1-dev+77c319a0f0</code> exactly (<a class="ext" href="https://github.com/crane-casa/crane/releases/tag/toolchain-zig-0.17.1-dev.77c319a0f0">builds<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>) and an unpacked V8 15.7.112.43 archive (<a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v8-prebuilt-15.7.112.43">prebuilt<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>).</dd></div>
+            <div><dt>Needs</dt><dd><a class="ext" href="https://ziglang.org/download/">Zig <code>0.17.1</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> and an unpacked V8 {{V8_VERSION}} archive (<a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v8-prebuilt-{{V8_PREBUILT}}">prebuilt<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>).</dd></div>
             <div><dt>From C</dt><dd>One self-contained <code>libcrane.a</code> and <code>crane.h</code>, in the <a href="get-started/#c-abi">libcrane archive</a>.</dd></div>
           </dl>
           <a class="more" href="get-started/#zig">build.zig, C ABI<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="panel-code">
           <div class="code">
-            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/crane-casa/crane#v0.1.0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div>
-            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/crane-casa/crane#v0.1.0</span></span></code></pre>
+            <div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the zig fetch command" data-copy="zig fetch --save git+https://github.com/crane-casa/crane#v0.2.0"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the zig fetch command</span></button></div>
+            <pre data-lang="shell"><code><span class="ln"><span class="t-fn">zig</span> fetch <span class="t-fl">--save</span> <span class="nw">git+https://github.com</span><wbr><span class="nw">/crane-casa/crane#v0.2.0</span></span></code></pre>
           </div>
           <div class="code">
             <div class="box-head"><span class="what">main.zig · excerpt</span><button class="copy" type="button" data-what="the Zig excerpt" data-copy='const crane = @import("crane");&#10;&#10;var rt = try crane.initRuntime(.{}); // the snapshot built into Crane&#10;defer rt.deinit();&#10;var browser = try crane.Browser.create(allocator, .{});&#10;defer browser.deinit();&#10;try browser.navigate("data:text/html,&lt;title&gt;Hello&lt;/title&gt;");&#10;var result = try browser.eval("\"ran \" + (6 * 7)");&#10;defer result.deinit();'><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the Zig excerpt</span></button></div>
@@ -236,15 +237,15 @@
   <div class="wrap">
     <div class="head grid split">
       <h2 id="results-title">Measured in public, every run</h2>
-      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-15">15 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
+      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-25">25 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
     </div>
     <div class="proof">
       <div class="cell" id="proof-wpt">
         <h3>Web Platform Tests</h3><!--fact:wpt-->
-        <p class="num pass">1,908,694 <span class="of">/ 1,916,818</span></p>
-        <p class="note">subtests passing across 15,158 files of the 0.1 worklist.</p>
-        <p class="note"><b>0 files</b> block the 0.1 gate since generation 246 (<time datetime="2026-12-15">15 Dec 2026</time>). <a href="https://crane-casa.github.io/crane/#history">Every generation</a>.</p>
-        <p class="run"><span>Generation 247 · <time datetime="2026-12-15">15 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="num pass">1,929,724 <span class="of">/ 1,935,360</span></p>
+        <p class="note">subtests passing across 16,599 files of the worklist.</p>
+        <p class="note"><b>57 files</b> block the gate. <a href="https://crane-casa.github.io/crane/#history">Every generation</a>.</p>
+        <p class="run"><span>Generation 256 · <time datetime="2026-12-25">25 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:wpt-->
       </div>
       <div class="cell" id="proof-frameworks">
@@ -262,21 +263,22 @@
       <div class="cell" id="proof-perf">
         <h3>Memory and time</h3><!--fact:perf-->
         <div class="duo">
-          <div><p class="num">4–32%</p><p class="lbl">of the steady memory each browser uses</p></div>
-          <div><p class="num">130–618%</p><p class="lbl">of the instructions each browser runs</p></div>
+          <div><p class="num">34.2 MB</p><p class="lbl">of memory for a typical page</p></div>
+          <div><p class="num">3.93 s</p><p class="lbl">to run 349 tests once</p></div>
         </div>
-        <p class="slower">Crane is slower: about 1.3 to 6.2 times each browser's instructions, and 1.2 to 6.4 times its wall time.</p>
+        <p class="slower"><span>Test by test, Crane is slower than Chrome in <a href="https://crane-casa.github.io/crane/performance/#behind">73 of 359</a>.</span></p>
         <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col"><abbr title="Instructions">Instr.</abbr></th><th scope="col">Wall time</th></tr></thead>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th><th scope="col"><abbr title="Instructions, in billions">Instr.</abbr></th></tr></thead>
           <tbody>
-            <tr><th scope="row">Chrome</th><td>6%</td><td>165%</td><td>169%</td></tr>
-            <tr><th scope="row">Firefox</th><td>4%</td><td>175%</td><td>213%</td></tr>
-            <tr><th scope="row">Lightpanda</th><td>32%</td><td>618%</td><td>635%</td></tr>
-            <tr><th scope="row">Ladybird</th><td>14%</td><td>130%</td><td>122%</td></tr>
+            <tr><th scope="row">Crane</th><td>34.2 MB</td><td>3.93 s</td><td>87.6 bn</td></tr>
+            <tr><th scope="row">Chrome</th><td>418 MB</td><td>8.00 s</td><td>151 bn</td></tr>
+            <tr><th scope="row">Firefox</th><td>572 MB</td><td>6.28 s</td><td>128 bn</td></tr>
+            <tr><th scope="row">Ladybird</th><td>228 MB</td><td>16.30 s</td><td>335 bn</td></tr>
+            <tr><th scope="row">Lightpanda</th><td>115 MB</td><td>13.85 s</td><td>269 bn</td></tr>
           </tbody>
         </table>
-        <p class="method">Chrome, Firefox, Lightpanda and Ladybird on Linux, AMD RYZEN AI MAX+ 395, 32 cores: geometric means over 100 to 109 workloads. Safari runs on macOS only: <a href="https://crane-casa.github.io/crane/performance/#safari">its weekly figures</a>.</p>
-        <p class="run"><span>Round 19L · <time datetime="2026-12-15">15 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/performance/">Performance, round 19L<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="method">Crane, Chrome, Firefox, Ladybird and Lightpanda on Linux, AMD RYZEN AI MAX+ 395, 32 cores. Safari runs on macOS only: <a href="https://crane-casa.github.io/crane/performance/#safari">its weekly figures</a>.</p>
+        <p class="run"><span>Round 27L · <time datetime="2026-12-24">24 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/performance/">Performance, round 27L<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:perf-->
       </div>
     </div>
@@ -350,13 +352,13 @@
   <div class="wrap">
     <div class="head grid split">
       <h2 id="inside-title">What is inside</h2>
-      <p>Nine parts in one binary. Eight ship in 0.1; Pixels is left out by design.</p>
+      <p>Nine parts in one binary. Eight ship; Pixels is left out by design.</p>
     </div>
     <div class="parts grid split">
       <figure class="drawing">
 <!--fig1:start-->
 <svg class="exploded" viewBox="10 0 533 930" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="fig1-title">
-  <title id="fig1-title">Crane's parts pulled apart as nine stacked plates, numbered as in the list beside it (1 Pixels, 2 CDP and MCP, 3 Accessibility tree, 4 Event loop, 5 Networking, 6 Workers and storage, 7 CSS, 8 DOM and HTML, 9 V8 15.7); Pixels, at the top, is drawn as an empty dashed outline because 0.1 has no layout.</title>
+  <title id="fig1-title">Crane's parts pulled apart as nine stacked plates, numbered as in the list beside it (1 Pixels, 2 CDP and MCP, 3 Accessibility tree, 4 Event loop, 5 Networking, 6 Workers and storage, 7 CSS, 8 DOM and HTML, 9 V8 16.0); Pixels, at the top, is drawn as an empty dashed outline because Crane paints nothing.</title>
   <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
   <path class="axis" d="M266 4 V926"/>
   <g class="plate g-eng" data-part="9">
@@ -426,16 +428,16 @@
 <!--fig1:end-->
         <figcaption>
           <ul class="key" aria-label="Colour key">
-            <li class="g-proto">Protocols</li><li class="g-run">Runtime</li><li class="g-net">Network and storage</li><li class="g-doc">Document</li><li class="g-eng">Engine</li><li class="g-none">Not in 0.1</li>
+            <li class="g-proto">Protocols</li><li class="g-run">Runtime</li><li class="g-net">Network and storage</li><li class="g-doc">Document</li><li class="g-eng">Engine</li><li class="g-none">Not in 0.2</li>
           </ul>
         </figcaption>
       </figure>
 
       <ol class="pgrid">
         <li class="pc absent" data-part="1">
-          <h3><span class="b" aria-hidden="true">1</span>Pixels<span class="not">Not in 0.1</span></h3>
-          <p>Layout and paint: no geometry, hit testing or screenshots.</p>
-          <div class="refs"><a href="#roadmap">On the 0.2 roadmap</a></div>
+          <h3><span class="b" aria-hidden="true">1</span>Pixels<span class="not">Not in 0.2</span></h3>
+          <p>Paint: a canvas draws nothing, and there are no screenshots.</p>
+          <div class="refs"><a href="#roadmap">Canvas pixels are on the 0.3 roadmap</a></div>
         </li>
         <li class="pc g-proto" data-part="2">
           <h3><span class="b" aria-hidden="true">2</span>CDP and MCP</h3>
@@ -459,15 +461,15 @@
         </li>
         <li class="pc g-doc" data-part="7">
           <h3><span class="b" aria-hidden="true">7</span>CSS</h3>
-          <p>The cascade and computed style.</p>
+          <p>The cascade, computed style and an approximate layout.</p>
         </li>
         <li class="pc g-doc" data-part="8">
           <h3><span class="b" aria-hidden="true">8</span>DOM and HTML</h3>
           <p>The DOM Standard and HTML's parser, <a href="#spec">step by step</a>.</p>
         </li>
         <li class="pc g-eng" data-part="9">
-          <h3><span class="b" aria-hidden="true">9</span>V8 15.7</h3>
-          <p>Chrome 157's JavaScript engine, with ICU and Temporal.</p>
+          <h3><span class="b" aria-hidden="true">9</span>V8 16.0</h3>
+          <p>Chrome 160's JavaScript engine, with ICU and Temporal.</p>
         </li>
       </ol>
     </div>
@@ -477,31 +479,29 @@
 <section class="band" id="roadmap" aria-labelledby="roadmap-title">
   <div class="wrap">
     <div class="head grid split">
-      <h2 id="roadmap-title">Roadmap: 0.1, then 0.2</h2>
+      <h2 id="roadmap-title">Roadmap: 0.2, then 0.3</h2>
       <div><p>What each release is for. Every issue is on GitHub.</p></div>
     </div>
     <div class="road">
       <div class="ms">
-        <div class="ms-h"><span class="ver">0.1</span><h3>The first release</h3></div>
+        <div class="ms-h"><span class="ver">0.2</span><h3>It knows where things are</h3></div>
         <ul class="scope">
-          <li>The web platform engine: DOM, HTML, CSS, Fetch, workers, storage and the event loop, on V8</li>
-          <li>The Chrome DevTools Protocol, for Playwright and Puppeteer</li>
-          <li>A built-in MCP server with chrome-devtools-mcp's tools</li>
-          <li>The <code>crane</code> CLI for macOS and Linux, and <code>crane-lib</code> for Zig and C</li>
-          <li>Released with no WPT file on the 0.1 worklist blocking</li>
+          <li>An approximate layout, so clicks at a point, scrolling and drag and drop work</li>
+          <li>What Playwright and Puppeteer ask of a page: downloads, permissions, time zones, touch</li>
+          <li>A page as HTML, Markdown or a list of links, from the command line and over MCP</li>
+          <li>SVG drawings that can be clicked and measured</li>
+          <li>V8 {{V8_VERSION}}, Chrome 160's engine</li>
         </ul>
-        <p class="ms-link"><a href="releases/0.1/">What 0.1 ships</a> · <a class="ext" href="https://github.com/crane-casa/crane/milestone/1">Everything in milestone 0.1<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="ms-link"><a href="releases/0.2/">What 0.2 brings</a> · <a href="releases/0.1/">0.1, the first release</a> · <a class="ext" href="https://github.com/crane-casa/crane/milestone/2">Everything in milestone 0.2<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </div>
       <div class="ms">
-        <div class="ms-h"><span class="ver">0.2</span><h3>Next</h3></div>
+        <div class="ms-h"><span class="ver">0.3</span><h3>Next</h3></div>
         <ul class="scope">
-          <li><a href="https://github.com/crane-casa/crane/issues/53">Approximate geometry, so clicks, hover and <code>elementFromPoint</code> work</a> <span class="no">#53</span></li>
-          <li><a href="https://github.com/crane-casa/crane/issues/47">Chrome DevTools Protocol, part 2</a> <span class="no">#47</span></li>
-          <li><a href="https://github.com/crane-casa/crane/issues/55">WebMCP</a> <span class="no">#55</span></li>
           <li><a href="https://github.com/crane-casa/crane/issues/46">Canvas 2D pixel output</a> <span class="no">#46</span></li>
-          <li><a href="https://github.com/crane-casa/crane/issues/38">HTTP/3 and QUIC</a> <span class="no">#38</span></li>
+          <li><a href="https://github.com/crane-casa/crane/issues/47">The rest of the Chrome DevTools Protocol</a> <span class="no">#47</span></li>
+          <li><a href="https://github.com/crane-casa/crane/issues/133">Crane on Windows</a> <span class="no">#133</span></li>
         </ul>
-        <p class="ms-link"><a class="ext" href="https://github.com/crane-casa/crane/milestone/2">Everything in milestone 0.2<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="ms-link"><a class="ext" href="https://github.com/crane-casa/crane/milestone/3">Everything in milestone 0.3<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
       </div>
     </div>
   </div>
@@ -555,12 +555,12 @@
     <h2 id="closing-title">Install it in one line.</h2>
     <div class="install tabbed">
       <div class="box-head">
-        <span class="what">Install Crane 0.1</span>
+        <span class="what">Install Crane 0.2</span>
         <div class="chan" data-tabs="channel" aria-label="Install channel">
-          <button type="button" id="end-t-release" data-panel="end-release">Release 0.1</button>
+          <button type="button" id="end-t-release" data-panel="end-release">Release 0.2</button>
           <button type="button" id="end-t-nightly" data-panel="end-nightly">Nightly</button>
         </div>
-        <span class="plat" data-for="end-release">Release <code>v0.1.0</code> · macOS and Linux</span>
+        <span class="plat" data-for="end-release">Release <code>v0.2.0</code> · macOS and Linux</span>
         <span class="plat" data-for="end-nightly" hidden>Newest build of <code>main</code> · macOS and Linux</span>
         <button class="copy" type="button" data-for="end-release" data-what="the install commands" data-copy="curl -fsSL https://crane.casa/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
         <button class="copy" type="button" data-for="end-nightly" data-what="the nightly install commands" data-copy="curl -fsSL https://crane.casa/install-nightly | bash&#10;crane-nightly --version" hidden><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the nightly install commands</span></button>
@@ -579,7 +579,7 @@
     </div>
     <div class="consult">
       <h3>Building Crane into your product?</h3>
-      <p>DockYard handles all Crane consulting. Whether you're embedding Crane in your stack, wiring it into an AI agent, or planning around what lands in 0.1 and 0.2, they'll help you scope it and get it running.</p>
+      <p>DockYard handles all Crane consulting. Whether you're embedding Crane in your stack, wiring it into an AI agent, or planning around what lands in 0.2 and 0.3, they'll help you scope it and get it running.</p>
       <a class="more" href="https://dockyard.com">Talk to DockYard about your project<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -591,7 +591,7 @@
   <div class="wrap">
     <div class="about">
       <a class="brand" href="./" aria-label="Crane, home"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 18.5 L29 24.5 L16 30.5 L3 24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/><path class="gap" d="M16 11 L29 17 L16 23 L3 17 Z" fill="currentColor" stroke-width="1.5"/><path d="M16 2 L29 8 L16 14 L3 8 Z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/></svg>CRANE</a>
-      <p>A headless web platform engine written in Zig. Crane 0.1.0, and nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
+      <p>A headless web platform engine written in Zig. Crane 0.2.0, and nightly builds of <code>main</code>. MIT licence, © 2025 Brian Cardarella.</p>
       <p>Crane consulting: <a href="https://dockyard.com">DockYard<svg class="icon ia" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <div class="actions">
         <a class="btn" href="https://github.com/crane-casa/crane" aria-label="Star Crane on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Star Crane on GitHub<span class="count" data-stars hidden></span></a>
@@ -601,7 +601,7 @@
     </div>
     <div><span class="col-label">Use</span><ul><li><a href="get-started/">Get started</a></li><li><a href="get-started/#install">Installer options</a></li><li><a href="get-started/#cli">Run it</a></li><li><a href="get-started/#mcp">AI agents</a></li><li><a href="get-started/#cdp">Playwright and Puppeteer</a></li><li><a href="get-started/#zig">Zig and C</a></li><li><a href="get-started/#source">Build from source</a></li></ul></div>
     <div><span class="col-label">Evidence</span><ul><li><a href="https://crane-casa.github.io/crane/">WPT results</a></li><li><a href="https://crane-casa.github.io/crane/frameworks/">Frameworks</a></li><li><a href="https://crane-casa.github.io/crane/performance/">Performance</a></li><li><a href="https://crane-casa.github.io/crane/mcp/">MCP parity</a></li></ul></div>
-    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/crane-casa/crane">GitHub</a></li><li><a href="releases/0.1/">Crane 0.1</a></li><li><a href="https://github.com/crane-casa/crane/releases">Releases</a></li><li><a href="https://github.com/crane-casa/crane/milestones">Milestones</a></li><li><a href="https://github.com/crane-casa/crane/issues">Issues</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
+    <div><span class="col-label">Project</span><ul><li><a href="https://github.com/crane-casa/crane">GitHub</a></li><li><a href="releases/0.2/">Crane 0.2</a></li><li><a href="https://github.com/crane-casa/crane/releases">Releases</a></li><li><a href="https://github.com/crane-casa/crane/milestones">Milestones</a></li><li><a href="https://github.com/crane-casa/crane/issues">Issues</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/AGENTS.md">AGENTS.md</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/CONTRIBUTING.md">Contributing</a></li><li><a href="https://www.youtube.com/playlist?list=PLP0yDTwEK-aI">Crane Weekly</a></li><li><a href="https://github.com/crane-casa/crane/blob/main/LICENSE">MIT licence</a></li></ul></div>
   </div>
 </footer>
 </body>

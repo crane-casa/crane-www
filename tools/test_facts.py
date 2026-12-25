@@ -175,7 +175,7 @@ class Rendering(unittest.TestCase):
 
     def test_perf_says_where_crane_is_slower(self):
         out = facts.render_perf(facts.parse_performance(PERF))
-        self.assertIn('Test by test, Crane is slower than Chrome in <a href="https://crane-casa.github.io/crane/performance/#behind">73 of 359</a>.', out)
+        self.assertIn('<p class="slower"><span>Test by test, Crane is slower than Chrome in <a href="https://crane-casa.github.io/crane/performance/#behind">73 of 359</a>.</span></p>', out)
 
     def test_perf_without_safari_section_names_no_safari_link(self):
         out = facts.render_perf(facts.parse_performance(PERF.replace('id="safari"', 'id="other"')))
