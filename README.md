@@ -12,6 +12,7 @@ Node toolchain:
 | `get-started/index.html` | Install, run, MCP, CDP, Zig and C, the limits, building from source, reporting a bug |
 | `releases/0.1/index.html` | The 0.1 release: what it ships, the 0.1 gate, memory and time, downloads, releases and nightlies, what is next |
 | `404.html` | Served by GitHub Pages for any missing path |
+| `install`, `install-nightly` | Served as `crane.casa/install` and `crane.casa/install-nightly`: each downloads the current installer from crane-casa/crane `main` and runs it (the nightly with `--channel nightly`), since Pages cannot redirect. `sh tools/test_install.sh` tests them |
 | `assets/site.css`, `assets/site.js` | The one stylesheet and the one script; every page reads without the script |
 | `assets/fonts/` | Archivo, Source Serif 4 and Source Code Pro, self-hosted (SIL OFL 1.1) |
 | `assets/weekly/` | Crane Weekly covers (960w and 480w WebP), each with a `.json` sidecar saying where it came from |

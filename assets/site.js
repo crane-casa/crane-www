@@ -25,7 +25,7 @@
       function reset() { clearTimeout(t); t = setTimeout(function () { b.classList.remove("done"); lbl.textContent = "Copy"; }, 2000); }
       function ok() { b.classList.add("done"); lbl.textContent = "Copied"; announce("Copied " + what + "."); reset(); }
       function fail() {
-        var pre = b.closest(".install, .code").querySelector("pre");
+        var pre = b.closest(".install, .code").querySelector("pre:not([hidden])");
         var r = doc.createRange(); r.selectNodeContents(pre);
         var s = getSelection(); s.removeAllRanges(); s.addRange(r);
         lbl.textContent = "Press " + copyKey;
@@ -53,11 +53,12 @@
     toc.addEventListener("click", function (e) { if (!wide.matches && e.target.closest("a")) toc.open = false; });
   }
 
-  // The path switcher: an ARIA tablist with arrow keys, Home and End, selected from the URL's hash.
-  // Without script every panel shows, in order.
-  var seg = doc.querySelector("[data-tabs]");
-  if (seg) {
+  // Tablists: ARIA tabs with arrow keys, Home and End. The path switcher (data-tabs) is also selected from the
+  // URL's hash; without script every path panel shows, in order. An install box's Release and Nightly tabs
+  // (data-tabs="channel") also show the label and Copy button marked data-for the selected panel.
+  doc.querySelectorAll("[data-tabs]").forEach(function (seg) {
     var tabs = [].slice.call(seg.querySelectorAll("button"));
+    var box = seg.closest(".install");
     seg.setAttribute("role", "tablist");
     tabs.forEach(function (tab) {
       var panel = doc.getElementById(tab.dataset.panel);
@@ -74,6 +75,7 @@
         t.tabIndex = on ? 0 : -1;
         doc.getElementById(t.dataset.panel).hidden = !on;
       });
+      if (box) box.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = el.dataset.for !== tab.dataset.panel; });
       if (focus) tab.focus();
     };
     tabs.forEach(function (tab, i) {
@@ -85,6 +87,7 @@
         else if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
       });
     });
+    if (seg.dataset.tabs) { select(tabs[0], false); return; }
     var fromHash = function () {
       var t = tabs.filter(function (x) { return "#" + x.dataset.panel === location.hash; })[0];
       if (t) { select(t, false); seg.scrollIntoView({ block: "start" }); }
@@ -92,7 +95,7 @@
     };
     if (!fromHash()) select(tabs[0], false);
     addEventListener("hashchange", fromHash);
-  }
+  });
 
   // The drawing and the parts grid: a cell and its plate lift together. The cells carry focus and the links;
   // the plates answer the pointer only, so the drawing adds no tab stops.

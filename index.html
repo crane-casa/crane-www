@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=06b6c140">
+<link rel="stylesheet" href="assets/site.css?v=d4bb134b">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=06b6c140" defer></script>
+<script src="assets/site.js?v=d4bb134b" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -97,13 +97,20 @@
     <h1 id="title">The browser, <span class="minus">minus the pixels.</span></h1>
     <p class="lede"><strong>Crane</strong> is a headless web platform engine written in Zig: the WHATWG and W3C specifications, implemented algorithm by algorithm on V8.</p>
 
-    <div class="install" id="install">
+    <div class="install tabbed" id="install">
       <div class="box-head">
         <span class="what">Install Crane 0.1</span>
-        <span class="plat">Release <code>v0.1.0</code> · macOS and Linux</span>
-        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/crane-casa/crane/main/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+        <div class="chan" data-tabs="channel" aria-label="Install channel">
+          <button type="button" id="hero-t-release" data-panel="hero-release">Release 0.1</button>
+          <button type="button" id="hero-t-nightly" data-panel="hero-nightly">Nightly</button>
+        </div>
+        <span class="plat" data-for="hero-release">Release <code>v0.1.0</code> · macOS and Linux</span>
+        <span class="plat" data-for="hero-nightly" hidden>Newest build of <code>main</code> · macOS and Linux</span>
+        <button class="copy" type="button" data-for="hero-release" data-what="the install commands" data-copy="curl -fsSL https://crane.casa/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+        <button class="copy" type="button" data-for="hero-nightly" data-what="the nightly install commands" data-copy="curl -fsSL https://crane.casa/install-nightly | bash&#10;crane-nightly --version" hidden><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the nightly install commands</span></button>
       </div>
-      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/crane-casa/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.1.0 (&lt;commit&gt;)</span></code></pre>
+      <pre data-lang="shell" id="hero-release"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span><span class="ln c"># crane 0.1.0 (&lt;commit&gt;)</span></code></pre>
+      <pre data-lang="shell" id="hero-nightly" hidden><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install-nightly</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span><span class="ln c"># installs beside crane, never over it</span></code></pre>
     </div>
     <p class="status"><span><a href="releases/0.1/">Crane 0.1.0, the first release</a> · <a href="get-started/#nightly">nightlies</a></span><span>macOS 13+ or Linux · arm64 or x86_64</span></p>
     <p class="status">
@@ -546,13 +553,20 @@
 <section class="closing" aria-labelledby="closing-title">
   <div class="wrap">
     <h2 id="closing-title">Install it in one line.</h2>
-        <div class="install">
+    <div class="install tabbed">
       <div class="box-head">
         <span class="what">Install Crane 0.1</span>
-        <span class="plat">Release <code>v0.1.0</code> · macOS and Linux</span>
-        <button class="copy" type="button" data-what="the install commands" data-copy="curl -fsSL https://raw.githubusercontent.com/crane-casa/crane/main/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+        <div class="chan" data-tabs="channel" aria-label="Install channel">
+          <button type="button" id="end-t-release" data-panel="end-release">Release 0.1</button>
+          <button type="button" id="end-t-nightly" data-panel="end-nightly">Nightly</button>
+        </div>
+        <span class="plat" data-for="end-release">Release <code>v0.1.0</code> · macOS and Linux</span>
+        <span class="plat" data-for="end-nightly" hidden>Newest build of <code>main</code> · macOS and Linux</span>
+        <button class="copy" type="button" data-for="end-release" data-what="the install commands" data-copy="curl -fsSL https://crane.casa/install | bash&#10;crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the install commands</span></button>
+        <button class="copy" type="button" data-for="end-nightly" data-what="the nightly install commands" data-copy="curl -fsSL https://crane.casa/install-nightly | bash&#10;crane-nightly --version" hidden><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the nightly install commands</span></button>
       </div>
-      <pre data-lang="shell"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://raw.githubusercontent.com</span><wbr><span class="nw">/crane-casa/crane</span><wbr><span class="nw">/main/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span></code></pre>
+      <pre data-lang="shell" id="end-release"><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--version</span></span></code></pre>
+      <pre data-lang="shell" id="end-nightly" hidden><code><span class="ln"><span class="nw"><span class="t-fn">curl</span> <span class="t-fl">-fsSL</span></span> <span class="nw">https://crane.casa/install-nightly</span> <span class="nw"><span class="t-op">|</span> <span class="t-fn">bash</span></span></span><span class="ln"><span class="t-fn">crane-nightly</span> <span class="t-fl">--version</span></span></code></pre>
     </div>
     <p class="paths-row">
       <a class="ext" href="https://github.com/crane-casa/crane/blob/main/install">Read the installer<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
