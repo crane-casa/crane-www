@@ -81,10 +81,12 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
   macOS system frameworks). ReleaseSafe with debug info: a crash prints a stack trace and an
   issue-ready block.
 - MCP: matches chrome-devtools-mcp's tools in the browser's own process - no Node, no separate Chrome.
-- No layout: `clientX/clientY` are 0, no scroll-into-view, coordinate clicks need a renderer. The site
-  must say so plainly wherever it compares Crane with a browser.
-- Performance truth (round 13, 2026-12-03, Apple M4 Pro): Crane's time is 196-350% of the browsers'
-  (slower), its memory 5-28% of theirs. The site may not imply Crane is faster.
+- Layout (since 0.2): approximate - good for clicks at a point, scrolling, drag and drop and the geometry that a
+  script reads. No pixels: no screenshots, and a canvas draws nothing. The site must say both plainly wherever it
+  compares Crane with a browser.
+- Performance truth (round 27L, 2026-12-24, Linux): a typical page holds 34.2 MB in Crane and 418 MB in Chrome; all
+  349 tests together take 3.93 s in Crane and 8.00 s in Chrome, and one by one Crane is slower than Chrome in 73 of
+  359. The site may say what a round shows, with its name and date, and says beside it where Crane is slower.
 - Snapshot figures as of 2026-12-03 (must be shown dated and linked, never as timeless):
   WPT 1,908,500 / 1,916,620 subtests passing over 15,126 files of the 0.1 worklist, 0 blocking files,
   `encoding/` holding 60% of subtests; frameworks' own tests 19,672 / 19,692 (jQuery, htmx, React, Vue,
