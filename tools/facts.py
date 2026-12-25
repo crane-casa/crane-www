@@ -56,12 +56,6 @@ def time(d, text=None):
     return f'<time datetime="{d.isoformat()}">{text or short(d)}</time>'
 
 
-def times(percent):
-    """A whole percentage of a browser's figure as a multiple, to one decimal, half up: 130 -> '1.3', 635 -> '6.4'."""
-    tenths = (percent + 5) // 10
-    return f"{tenths // 10}.{tenths % 10}"
-
-
 def esc(s):
     return htmllib.escape(s, quote=True)
 
@@ -164,28 +158,36 @@ def parse_frameworks(html):
     return d
 
 
+def measure(section, title):
+    """One chart of the performance page's head: what it is of, and each browser's bar as (name, exact figure, figure)."""
+    m = need(rf'<figcaption><h2>{re.escape(title)}</h2><p>([^<]+)</p></figcaption><ol class="bars">(.*?)</ol>', section, title.lower(), re.S)
+    items = re.findall(r"<li\b(.*?)</li>", m[2], re.S)
+    bars = [(need(r'<span class="who">([^<]+)</span>', i, "browser")[1], need(r'data-tip="[^"|]*\|([\d,.]+) ', i, "exact figure")[1],
+             need(r'<span class="num">([^<]+)</span>', i, "figure")[1]) for i in items]
+    if not bars or bars[0][0] != "Crane":
+        raise FactError(f"no figure of Crane's for {title.lower()} found")
+    return htmllib.unescape(m[1]), bars
+
+
 def parse_performance(html):
-    """The Linux series (round 14L on): each browser's row in "Crane against each browser", the host, Safari apart."""
-    m = need(r'<p class="subtitle">Round (\d+[A-Z]?), (\d{4}-\d{2}-\d{2}):', html, "round")
+    """The Linux series, in the page's own units (round 26L on): Crane and each browser in the charts of its head, in how
+    many tests Crane is slower than Chrome, the machine, and whether Safari has its section."""
+    m = need(r'<p class="subtitle">Round (\d+[A-Z]?) &middot; (\d{4}-\d{2}-\d{2}) ', html, "round")
     d = {"round": m[1], "date": iso(m[2])}
-    m = need(r'class="host-line">Measured on ([^,<]+?)(?: w/ [^,<]+)?, (\d+) cores, ([^,(<]+?) \(Linux', html, "machine")
+    m = need(r"on one idle machine: ([^,<]+?)(?: w/ [^,<]+)?, (\d+) cores, ([^,(<]+?) \(Linux", html, "machine")
     d["cpu"], d["cores"], d["os"] = m[1].strip(), int(m[2]), m[3].strip()
-    section = need(r'<section id="headline">.*?</section>', html, "headline section", re.S)[0]
-    table = need(r'<table class="listing versus">.*?</table>', section, "browser table", re.S)[0]
-    cells = "".join(rf'<td class="n" data-label="{label}">(\d+)%?</td>' for label in
-                    ("Instructions", "Wall time", "Steady memory", "Peak memory", "Workloads"))
-    rows = re.findall(r'<tr><th scope="row">([^<]+)</th>' + cells + '</tr>', table)
-    if len(rows) != len(re.findall(r'<tr><th scope="row">', table)):
-        raise FactError("a browser row does not read as the expected figures")
-    if not rows:
-        raise FactError("no browser rows found")
-    d["rows"] = []
-    for head, *figures in rows:
-        name, _, version = htmllib.unescape(head).strip().partition(" ")
-        d["rows"].append((name, version, *map(int, figures)))
-    for i, key in enumerate(("instructions", "wall", "steady", "peak", "workloads"), start=2):
-        col = [r[i] for r in d["rows"]]
-        d[key] = (min(col), max(col))
+    head = need(r'<section id="headline".*?</section>', html, "headline section", re.S)[0]
+    timed, wall = measure(head, "Wall time")
+    pages, memory = measure(head, "Memory used")
+    _, instructions = measure(head, "Instructions")
+    d["timed"] = num(need(r"([\d,]+) tests", timed, "count of timed tests")[1])
+    d["pages"] = num(need(r"of ([\d,]+)$", pages, "count of pages")[1])
+    names = [b[0] for b in wall]
+    if any([b[0] for b in other] != names for other in (memory, instructions)):
+        raise FactError("the measures are not of the same browsers")
+    d["rows"] = [(n, m[2], w[2], i[2], float(w[1].replace(",", ""))) for n, w, m, i in zip(names, wall, memory, instructions)]
+    m = need(r"<h2>Where Crane is slower than Chrome</h2>\s*<p class=\"cap\">([\d,]+) of ([\d,]+) tests", html, "count of slower tests")
+    d["slower"] = (num(m[1]), num(m[2]))
     d["safari"] = '<section id="safari">' in html
     return d
 
@@ -197,13 +199,13 @@ EXT = '<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>'
 
 def render_wpt(d):
     files, verb = ("file", "blocks") if d["blocking"] == 1 else ("files", "block")
-    gate = f'<b>{fmt(d["blocking"])} {files}</b> {verb} the 0.1 gate'
+    gate = f'<b>{fmt(d["blocking"])} {files}</b> {verb} the gate'
     since = d["zero_since"]
     if d["blocking"] == 0 and since:
         gate += f' since generation {since[0]} ({time(since[1])})'
     return f'''
         <p class="num pass">{fmt(d["pass"])} <span class="of">/ {fmt(d["total"])}</span></p>
-        <p class="note">subtests passing across {fmt(d["files"])} files of the 0.1 worklist.</p>
+        <p class="note">subtests passing across {fmt(d["files"])} files of the worklist.</p>
         <p class="note">{gate}. <a href="{RESULTS}#history">Every generation</a>.</p>
         <p class="run"><span>Generation {d["generation"]} · {time(d["date"])}</span><a class="ext" href="{RESULTS}">WPT results{EXT}</a></p>
         '''
@@ -226,42 +228,28 @@ def render_frameworks(d):
         '''
 
 
-def span(lo, hi, f=str):
-    return f(lo) if lo == hi else f"{f(lo)} to {f(hi)}"
-
-
-def pct(lo, hi):
-    return f"{lo}%" if lo == hi else f"{lo}–{hi}%"
-
-
 def render_perf(d):
-    rows = "\n".join(f'            <tr><th scope="row">{esc(name)}</th><td>{steady}%</td><td>{ins}%</td><td>{wall}%</td></tr>'
-                     for name, _v, ins, wall, steady, _peak, _w in d["rows"])
-    (i0, i1), (w0, w1) = d["instructions"], d["wall"]
-    multiples = f"{span(i0, i1, times)} times each browser's instructions, and {span(w0, w1, times)} times its wall time"
-    if min(i0, w0) > 100:
-        verdict = f"Crane is slower: about {multiples}."
-    elif max(i1, w1) < 100:
-        verdict = f"Crane is faster: about {multiples}."
-    else:
-        verdict = f"Crane is faster than some browsers and slower than others: about {multiples}."
+    """What a reader compares: the memory of a page and the time for all tests, Crane's first and each browser's below."""
+    bn = lambda text: text.replace(" billion", " bn").replace(" million", " m")
+    rows = "\n".join(f'            <tr><th scope="row">{esc(name)}</th><td>{esc(memory)}</td><td>{esc(wall)}</td><td>{esc(bn(ins))}</td></tr>'
+                     for name, memory, wall, ins, _ms in d["rows"])
+    crane = d["rows"][0]
     names = [r[0] for r in d["rows"]]
-    browsers = ", ".join(names[:-1]) + f" and {names[-1]}" if len(names) > 1 else names[0]
     safari = (f' Safari runs on macOS only: <a href="{RESULTS}performance/#safari">its weekly figures</a>.'
               if d["safari"] else "")
     return f'''
         <div class="duo">
-          <div><p class="num">{pct(*d["steady"])}</p><p class="lbl">of the steady memory each browser uses</p></div>
-          <div><p class="num">{pct(i0, i1)}</p><p class="lbl">of the instructions each browser runs</p></div>
+          <div><p class="num">{esc(crane[1])}</p><p class="lbl">of memory for a typical page</p></div>
+          <div><p class="num">{esc(crane[2])}</p><p class="lbl">to run {fmt(d["timed"])} tests once</p></div>
         </div>
-        <p class="slower">{verdict}</p>
+        <p class="slower">Test by test, Crane is slower than Chrome in <a href="{RESULTS}performance/#behind">{fmt(d["slower"][0])} of {fmt(d["slower"][1])}</a>.</p>
         <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col"><abbr title="Instructions">Instr.</abbr></th><th scope="col">Wall time</th></tr></thead>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th><th scope="col"><abbr title="Instructions, in billions">Instr.</abbr></th></tr></thead>
           <tbody>
 {rows}
           </tbody>
         </table>
-        <p class="method">{esc(browsers)} on Linux, {esc(d["cpu"])}, {d["cores"]} cores: geometric means over {span(*d["workloads"])} workloads.{safari}</p>
+        <p class="method">{esc(", ".join(names[:-1]))} and {esc(names[-1])} on Linux, {esc(d["cpu"])}, {d["cores"]} cores.{safari}</p>
         <p class="run"><span>Round {esc(d["round"])} · {time(d["date"])}</span><a class="ext" href="{RESULTS}performance/">Performance, round {esc(d["round"])}{EXT}</a></p>
         '''
 

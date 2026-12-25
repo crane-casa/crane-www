@@ -42,35 +42,40 @@ FRAMEWORKS = """
 """
 
 PERF = """
-<title>Crane performance: round 19L</title>
+<title>Crane performance: round 27L</title>
 <main class="doc perf" id="main">
 <header class="head">
 <h1>Crane <span class="h1-rest">Performance</span></h1>
-<p class="subtitle">Round 19L, 2026-12-15: Crane beside Chrome, Firefox, Lightpanda and Ladybird on Linux, the same pages in every engine. Instructions are the first measure; wall time, steady memory and the peak are beside them. <a href="../">WPT results</a>.</p>
+<p class="subtitle">Round 27L &middot; 2026-12-24 &middot; Linux &middot; shorter bars are better &middot; <a href="../">WPT results</a></p>
 </header>
-<p class="banner" id="method-change">Since round 14L (2026-12-10) the series is measured on Linux and read in instructions (method change: macOS wall time -&gt; Linux instructions). Rounds 0-14, the macOS wall-time series, are <a href="macos/">archived</a>; Safari, which runs on macOS only, has a weekly section of its own below.</p>
-<section id="headline"><h2>Crane against each browser</h2>
-<div class="table-wrap versus-wrap"><table class="listing versus"><thead><tr><th scope="col">Browser</th><th scope="col" class="n">Instructions</th><th scope="col" class="n">Wall time</th><th scope="col" class="n">Steady memory</th><th scope="col" class="n">Peak memory</th><th scope="col" class="n">Workloads</th></tr></thead><tbody>
-<tr><th scope="row">Chrome 160.0.8195.19</th><td class="n" data-label="Instructions">165%</td><td class="n" data-label="Wall time">169%</td><td class="n" data-label="Steady memory">6%</td><td class="n" data-label="Peak memory">8%</td><td class="n" data-label="Workloads">109</td></tr>
-<tr><th scope="row">Firefox 162.0</th><td class="n" data-label="Instructions">175%</td><td class="n" data-label="Wall time">213%</td><td class="n" data-label="Steady memory">4%</td><td class="n" data-label="Peak memory">6%</td><td class="n" data-label="Workloads">109</td></tr>
-<tr><th scope="row">Lightpanda 1.1.0-nightly.13148+4874a55ff</th><td class="n" data-label="Instructions">618%</td><td class="n" data-label="Wall time">635%</td><td class="n" data-label="Steady memory">32%</td><td class="n" data-label="Peak memory">42%</td><td class="n" data-label="Workloads">100</td></tr>
-<tr><th scope="row">Ladybird 2026.50.0</th><td class="n" data-label="Instructions">130%</td><td class="n" data-label="Wall time">122%</td><td class="n" data-label="Steady memory">14%</td><td class="n" data-label="Peak memory">18%</td><td class="n" data-label="Workloads">109</td></tr>
-</tbody></table></div>
+<section id="headline" class="leads" aria-label="Crane beside the other browsers">
+<figure class="big"><figcaption><h2>Wall time</h2><p>to run 349 tests once</p></figcaption><ol class="bars"><li class="us" data-tip="Crane build 6a8bb02e80a|3,930.97 ms"><span class="who">Crane</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">3.93 s</span></span></li><li data-tip="Chrome 160.0.8195.19|8,003.34 ms"><span class="who">Chrome</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">8.00 s</span></span></li><li data-tip="Firefox 162.0|6,275.35 ms"><span class="who">Firefox</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">6.28 s</span></span></li><li data-tip="Ladybird 2026.50.0|16,298.21 ms"><span class="who">Ladybird</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">16.30 s</span></span></li><li data-tip="Lightpanda 1.1.0-nightly.13148+4874a55ff|13,853.17 ms"><span class="who">Lightpanda</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">13.85 s</span></span></li></ol></figure>
+<figure class="big"><figcaption><h2>Memory used</h2><p>by a typical page, the middle one of 419</p></figcaption><ol class="bars"><li class="us" data-tip="Crane build 6a8bb02e80a|34,201,600 bytes"><span class="who">Crane</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">34.2 MB</span></span></li><li data-tip="Chrome 160.0.8195.19|417,525,760 bytes"><span class="who">Chrome</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">418 MB</span></span></li><li data-tip="Firefox 162.0|572,203,008 bytes"><span class="who">Firefox</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">572 MB</span></span></li><li data-tip="Ladybird 2026.50.0|227,536,896 bytes"><span class="who">Ladybird</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">228 MB</span></span></li><li data-tip="Lightpanda 1.1.0-nightly.13148+4874a55ff|115,175,424 bytes"><span class="who">Lightpanda</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">115 MB</span></span></li></ol></figure>
+<figure class="big"><figcaption><h2>Instructions</h2><p>to run 354 tests once</p></figcaption><ol class="bars"><li class="us" data-tip="Crane build 6a8bb02e80a|87,592,737,361 instructions"><span class="who">Crane</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">87.6 billion</span></span></li><li data-tip="Chrome 160.0.8195.19|151,018,251,801 instructions"><span class="who">Chrome</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">151 billion</span></span></li><li data-tip="Firefox 162.0|127,531,520,533 instructions"><span class="who">Firefox</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">128 billion</span></span></li><li data-tip="Ladybird 2026.50.0|335,304,469,860 instructions"><span class="who">Ladybird</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">335 billion</span></span></li><li data-tip="Lightpanda 1.1.0-nightly.13148+4874a55ff|269,216,642,472 instructions"><span class="who">Lightpanda</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">269 billion</span></span></li></ol></figure>
+<figure class="big"><figcaption><h2>CPU cycles</h2><p>to run 354 tests once</p></figcaption><ol class="bars"><li class="us" data-tip="Crane build 6a8bb02e80a|22,102,853,008 cycles"><span class="who">Crane</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">22.1 billion</span></span></li><li data-tip="Chrome 160.0.8195.19|49,407,585,680 cycles"><span class="who">Chrome</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">49.4 billion</span></span></li><li data-tip="Firefox 162.0|45,273,684,032 cycles"><span class="who">Firefox</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">45.3 billion</span></span></li><li data-tip="Ladybird 2026.50.0|104,639,746,278 cycles"><span class="who">Ladybird</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">105 billion</span></span></li><li data-tip="Lightpanda 1.1.0-nightly.13148+4874a55ff|73,928,955,748 cycles"><span class="who">Lightpanda</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">73.9 billion</span></span></li></ol></figure>
 </section>
-<section id="fairness"><h2>What each figure counts</h2>
-<p class="host-line">Measured on AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, 32 cores, Ubuntu 26.04.1 LTS (Linux 7.0.0-44-generic), 122 GB, every engine on the same host in alternating order.</p>
+<section id="behind">
+<div class="panel" data-m="t">
+<h2>Where Crane is slower than Chrome</h2>
+<p class="cap">73 of 359 tests. The eight widest gaps, each for one call.</p>
+</div>
+<div class="panel" data-m="m">
+<h2>Where Crane uses more memory than Chrome</h2>
+<p class="cap">2 of 419 tests.</p>
+</div>
 </section>
-<section id="safari"><h2>Safari, weekly on a Mac</h2>
-<p>2026-12-13: Safari 27.2 (22625.2.8.11.9) and Crane <code>83955295f67</code> on Apple M4 Pro, 14 cores, macOS 27.2.1 (26B131).</p>
-<div class="table-wrap versus-wrap"><table class="listing versus"><thead><tr><th scope="col">Against</th><th scope="col" class="n">Wall time</th><th scope="col" class="n">Instructions</th><th scope="col" class="n">Steady memory</th><th scope="col" class="n">Peak memory</th><th scope="col" class="n">Workloads</th></tr></thead><tbody>
-<tr><th scope="row">Safari 27.2 (22625.2.8.11.9)</th><td class="n" data-label="Wall time">168%</td><td class="n" data-label="Instructions">236%</td><td class="n" data-label="Steady memory">17%</td><td class="n" data-label="Peak memory">16%</td><td class="n" data-label="Workloads">101</td></tr>
-</tbody></table></div>
+<section id="safari"><h2>Beside Safari, on a Mac</h2>
+<p class="cap">Safari runs only on macOS, so it is measured on a Mac once a week: December 13, 2026, Safari 27.2 (22625.2.8.11.9) beside that day&rsquo;s Crane (<code>83955295f67</code>) on an Apple M4 Pro.</p>
+<figure class="area"><figcaption><h3>Wall time</h3><p>101 tests</p></figcaption><ol class="bars"><li class="us" data-tip="Crane|3,113.73 ms"><span class="who">Crane</span><span class="track"><span class="bar" style="--v:0.4023"></span><span class="num">3.11 s</span></span></li><li data-tip="Safari|7,739.68 ms"><span class="who">Safari</span><span class="track"><span class="bar" style="--v:1.0000"></span><span class="num">7.74 s</span></span></li></ol></figure>
+</section>
+<section id="method"><h2>How it is measured</h2>
+<ul class="facts">
+<li>Each browser runs every test three times on one idle machine: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, 32 cores, Ubuntu 26.04.1 LTS (Linux 7.0.0-48-generic). A bar shows the middle run.</li>
+<li>Lightpanda decodes no images and lays nothing out. Its short bars there are work that it leaves out.</li>
+</ul>
 </section>
 </main>
 """
-
-
-
 
 
 class Parsers(unittest.TestCase):
@@ -105,21 +110,23 @@ class Parsers(unittest.TestCase):
 
     def test_performance(self):
         d = facts.parse_performance(PERF)
-        self.assertEqual((d["round"], d["date"].isoformat()), ("19L", "2026-12-15"))
+        self.assertEqual((d["round"], d["date"].isoformat()), ("27L", "2026-12-24"))
         self.assertEqual((d["cpu"], d["cores"], d["os"]), ("AMD RYZEN AI MAX+ 395", 32, "Ubuntu 26.04.1 LTS"))
-        # Name, version, instructions %, wall time %, steady memory %, peak memory %, workloads.
+        # Each browser: memory, time and instructions, as the page writes them; the time in ms, to compare.
         self.assertEqual(d["rows"], [
-            ("Chrome", "160.0.8195.19", 165, 169, 6, 8, 109),
-            ("Firefox", "162.0", 175, 213, 4, 6, 109),
-            ("Lightpanda", "1.1.0-nightly.13148+4874a55ff", 618, 635, 32, 42, 100),
-            ("Ladybird", "2026.50.0", 130, 122, 14, 18, 109),
+            ("Crane", "34.2 MB", "3.93 s", "87.6 billion", 3930.97),
+            ("Chrome", "418 MB", "8.00 s", "151 billion", 8003.34),
+            ("Firefox", "572 MB", "6.28 s", "128 billion", 6275.35),
+            ("Ladybird", "228 MB", "16.30 s", "335 billion", 16298.21),
+            ("Lightpanda", "115 MB", "13.85 s", "269 billion", 13853.17),
         ])
-        self.assertEqual((d["instructions"], d["wall"], d["steady"], d["peak"], d["workloads"]),
-                         ((130, 618), (122, 635), (4, 32), (6, 42), (100, 109)))
+        self.assertEqual((d["timed"], d["pages"]), (349, 419))
+        # Test by test, where Crane takes longer than Chrome; not the pages on which it uses more memory.
+        self.assertEqual(d["slower"], (73, 359))
         self.assertTrue(d["safari"])
 
-    def test_performance_reads_only_the_headline_table(self):
-        # Safari's weekly macOS table has the same class; its row is not one of the round's browsers.
+    def test_performance_reads_only_the_headline(self):
+        # Safari's weekly figure has the same shape; it is not one of the round's browsers.
         d = facts.parse_performance(PERF)
         self.assertNotIn("Safari", [r[0] for r in d["rows"]])
 
@@ -128,10 +135,14 @@ class Parsers(unittest.TestCase):
         self.assertFalse(d["safari"])
 
     def test_performance_missing_parts_raise(self):
-        for old, new in [("Round 19L, 2026-12-15:", "Round 19L:"),
-                         ('<section id="headline">', '<section id="top">'),
-                         ("Measured on AMD", "Run on AMD"),
-                         ('data-label="Wall time">169%', 'data-label="Wall time">n/a')]:
+        for old, new in [("Round 27L &middot; 2026-12-24", "Round 27L"),
+                         ('<section id="headline"', '<section id="top"'),
+                         ("on one idle machine: AMD", "on AMD"),
+                         ("<h2>Memory used</h2>", "<h2>Memory</h2>"),
+                         ("73 of 359 tests", "Some tests"),
+                         ('<span class="num">8.00 s</span>', ""),
+                         # A measure without one of the browsers is no comparison.
+                         ('<span class="who">Firefox</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">572 MB', '<span class="who">Fire</span><span class="track"><span class="bar" style="--v:0.5"></span><span class="num">572 MB')]:
             with self.subTest(old=old), self.assertRaises(facts.FactError):
                 facts.parse_performance(PERF.replace(old, new))
 
@@ -144,46 +155,31 @@ class Rendering(unittest.TestCase):
 
     def test_one_blocking_file_blocks(self):
         d = dict(facts.parse_wpt(WPT), blocking=1)
-        self.assertIn("<b>1 file</b> blocks the 0.1 gate", facts.render_wpt(d))
+        self.assertIn("<b>1 file</b> blocks the gate", facts.render_wpt(d))
         d = dict(d, blocking=2)
-        self.assertIn("<b>2 files</b> block the 0.1 gate", facts.render_wpt(d))
+        self.assertIn("<b>2 files</b> block the gate", facts.render_wpt(d))
 
-    def test_times(self):
-        # A percentage as a multiple, to one decimal, rounded half up from the published whole percent.
-        self.assertEqual(facts.times(130), "1.3")
-        self.assertEqual(facts.times(635), "6.4")
-        self.assertEqual(facts.times(200), "2.0")
-        self.assertEqual(facts.times(96), "1.0")
-
-    def test_perf_states_round_19l(self):
+    def test_perf_states_the_round_in_plain_figures(self):
         out = facts.render_perf(facts.parse_performance(PERF))
-        self.assertIn('<p class="num">4–32%</p>', out)
-        self.assertIn("steady memory", out)
-        self.assertIn('<p class="num">130–618%</p>', out)
-        self.assertIn("instructions", out)
-        self.assertIn("Crane is slower: about 1.3 to 6.2 times each browser's instructions, "
-                      "and 1.2 to 6.4 times its wall time.", out)
-        self.assertIn('<tr><th scope="row">Lightpanda</th><td>32%</td><td>618%</td><td>635%</td></tr>', out)
+        self.assertIn('<p class="num">34.2 MB</p>', out)
+        self.assertIn("of memory for a typical page", out)
+        self.assertIn('<p class="num">3.93 s</p>', out)
+        self.assertIn("to run 349 tests once", out)
+        self.assertIn('<tr><th scope="row">Chrome</th><td>418 MB</td><td>8.00 s</td><td>151 bn</td></tr>', out)
         self.assertIn("Linux, AMD RYZEN AI MAX+ 395, 32 cores", out)
-        self.assertIn("100 to 109 workloads", out)
         self.assertIn('performance/#safari">', out)
-        self.assertIn('Round 19L · <time datetime="2026-12-15">15 Dec 2026</time>', out)
-        self.assertIn("Performance, round 19L", out)
-        self.assertNotIn("Apple", out)
+        self.assertIn('Round 27L · <time datetime="2026-12-24">24 Dec 2026</time>', out)
+        self.assertIn("Performance, round 27L", out)
+        # The page of a round has no per cent, nor has what is copied from it.
+        self.assertNotIn("%", out)
+
+    def test_perf_says_where_crane_is_slower(self):
+        out = facts.render_perf(facts.parse_performance(PERF))
+        self.assertIn('Test by test, Crane is slower than Chrome in <a href="https://crane-casa.github.io/crane/performance/#behind">73 of 359</a>.', out)
 
     def test_perf_without_safari_section_names_no_safari_link(self):
         out = facts.render_perf(facts.parse_performance(PERF.replace('id="safari"', 'id="other"')))
         self.assertNotIn("Safari", out)
-
-    def test_perf_sentence_follows_the_figures(self):
-        d = facts.parse_performance(PERF)
-        faster = dict(d, rows=[r[:2] + (80, 90) + r[4:] for r in d["rows"]], instructions=(80, 80), wall=(90, 90))
-        self.assertIn("Crane is faster: about 0.8 times each browser's instructions, and 0.9 times its wall time.",
-                      facts.render_perf(faster))
-        mixed = dict(d, instructions=(80, 618), wall=(90, 635))
-        out = facts.render_perf(mixed)
-        self.assertIn("Crane is faster than some browsers and slower than others", out)
-        self.assertNotIn("Crane is slower:", out)
 
 
 class Rewrite(unittest.TestCase):
