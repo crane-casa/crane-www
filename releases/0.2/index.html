@@ -140,7 +140,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         </ul>
         <h3>On the page</h3>
         <ul>
-          <li><b>Geometry:</b> <code>getBoundingClientRect()</code>, <code>elementFromPoint()</code>, scroll sizes, ResizeObserver, IntersectionObserver and container queries answer from an approximate layout, with the metrics of the page's own fonts. On {{GEOMETRY_SITES}} public sites, {{GEOMETRY_SHARE}} of the {{GEOMETRY_BOXES}} boxes that Chrome, Firefox and Safari put in one place stand within 4 px of it.</li>
+          <li><b>Geometry:</b> <code>getBoundingClientRect()</code>, <code>elementFromPoint()</code>, scroll sizes, ResizeObserver, IntersectionObserver and container queries answer from an approximate layout, with the metrics of the page's own fonts. On {{GEOMETRY_SITES}} public sites, {{GEOMETRY_SHARE}} of the {{GEOMETRY_BOXES}} boxes that Chrome 160, Firefox 162 and Safari 27.3 put in one place stand within 4 px of it.</li>
           <li><b>Scrolling</b> by script, wheel, keys, a finger, a <code>#fragment</code> and the focus, in pages, frames and elements.</li>
           <li><b>Typing and pointing:</b> the caret stands where the click was, double clicks select words, undo and redo work, and sliders, dates and times take keys.</li>
           <li><b>SVG drawings and their labels</b> have a size and a place, so a chart can be clicked and measured.</li>
@@ -155,7 +155,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
       <section aria-labelledby="breaking">
         <h2 id="breaking">Before you upgrade</h2>
         <ul class="limits">
-          <li><b>The local network needs a permission.</b> A page of the public web reaches your machine and the network around it, where a router or a development server trusts whoever asks, only where <code>loopback-network</code> or <code>local-network</code> is granted. Chrome and Firefox ask for it too, Safari does not. <code>--disable-features=LocalNetworkAccessChecks</code> lets every page through, and pages of your own machine are not held back.</li>
+          <li><b>The local network needs a permission.</b> A page of the public web reaches your machine and the network around it, where a router or a development server trusts whoever asks, only where <code>loopback-network</code> or <code>local-network</code> is granted. Chrome 160 and Firefox 163 ask for it too, Safari 27.3 does not. <code>--disable-features=LocalNetworkAccessChecks</code> lets every page through, and pages of your own machine are not held back.</li>
           <li><b>The old C platform API is gone:</b> <code>whatwg.h</code> and its relatives, and the <code>whatwg_*</code> functions. <code>crane.h</code> is Crane's C API, and a program that uses it alone needs no change.</li>
         </ul>
         <p>0.2 also repairs two faults of 0.1.0 with its default options: a page's workers waited until an MCP client called a tool, and a page's memory grew for as long as none did.</p>
