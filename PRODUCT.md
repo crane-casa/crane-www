@@ -47,8 +47,8 @@ Model Context Protocol server.
 Lead claim (the user, 2026-12-03): **the spec-faithful engine**. Crane implements WHATWG and W3C
 algorithms step by step in Zig, with the spec's numbered steps as comments, and measures itself in public
 against the web-platform-tests and against the browsers - every number traced to a run (commit, WPT
-revision, date). Conformance, footprint, framework parity and MCP parity are the proof under that claim,
-not the headline.
+revision, date). Conformance, framework parity and MCP parity are the proof under that claim, not the
+headline.
 
 No layout or pixel rendering in 0.1, by design. Everything non-visual follows the same specifications and
 algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (roadmap `approx-layout`, 0.2).
@@ -84,9 +84,13 @@ algorithms as Chrome, Firefox and Safari; geometry arrives with a renderer (road
 - Layout (since 0.2): approximate - good for clicks at a point, scrolling, drag and drop and the geometry that a
   script reads. No pixels: no screenshots, and a canvas draws nothing. The site must say both plainly wherever it
   compares Crane with a browser.
-- Performance truth (round 27L, 2026-12-24, Linux): a typical page holds 34.2 MB in Crane and 418 MB in Chrome; all
-  349 tests together take 3.93 s in Crane and 8.00 s in Chrome, and one by one Crane is slower than Chrome in 73 of
-  359. The site may say what a round shows, with its name and date, and says beside it where Crane is slower.
+- Speed and memory (the user, 2026-12-26: "not in the primary marketing material, but it is refleted in the
+  performance page"): marketing - the front page, the README's opening, a release's page, announcements - makes no
+  claim that Crane is faster or lighter than another browser. The performance page shows each round with its date,
+  every browser beside the others, and where Crane is slower; other pages link to it by its name. A comparison with
+  an earlier Crane is no such claim. A dated page of a past release stays as it was.
+- Browsers (the user, 2026-12-26): a sentence that says what a browser does, or how Crane compares, names Chrome,
+  Firefox and Safari alike, or says which of them was not measured.
 - Snapshot figures as of 2026-12-03 (must be shown dated and linked, never as timeless):
   WPT 1,908,500 / 1,916,620 subtests passing over 15,126 files of the 0.1 worklist, 0 blocking files,
   `encoding/` holding 60% of subtests; frameworks' own tests 19,672 / 19,692 (jQuery, htmx, React, Vue,
@@ -143,7 +147,7 @@ your project →"; footer: "Crane consulting: DockYard →".
   "Exploded View" technical-drawing world is retired as the identity); colour restrained throughout -
   small accents only (links, the selected control, status marks), no coloured bands; the parts list
   becomes a compact 3x3 grid; home order: headline + one-line install, four ways to use it (CLI, MCP,
-  CDP, Zig/C) full width, a proof strip (WPT, frameworks, MCP parity, memory vs time), spec beside code,
+  CDP, Zig/C) full width, a proof strip (WPT, frameworks; MCP parity and the performance page linked), spec beside code,
   parts grid, roadmap 0.1 -> 0.2, Crane Weekly (inline) with the overview video, a closing install band;
   the bill of materials and revision table move to Get started. Research: .impeccable/research/oss-sites.md.
 - Dark ground (the user, 2026-12-04: "I don't like the lighter themes"): the redesign is set on a dark
@@ -158,7 +162,7 @@ your project →"; footer: "Crane consulting: DockYard →".
 
 Real: the published results pages above, the README, CHANGELOG.md, docs/roadmap.toml, the GitHub repo
 (17 stars, 2026-12-03), examples/zig-consumer. Absent and never to be invented: customers, testimonials,
-logos of adopters, endorsements, press, pricing, speed claims.
+logos of adopters, endorsements, press, pricing.
 
 ## Product Principles
 
@@ -166,4 +170,4 @@ logos of adopters, endorsements, press, pricing, speed claims.
 2. Scope beside every number: no layout in 0.1, testharness-only WPT, `encoding/`'s share.
 3. The spec is the authority: Crane's claim is fidelity to WHATWG/W3C algorithms, shown not asserted.
 4. Every evaluator leaves with a next step that works today (install, connect, embed, read).
-5. Honest about trade-offs: memory is small, time is not yet; say both.
+5. Honest about trade-offs: what Crane leaves out stands beside what it does.

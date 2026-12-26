@@ -612,10 +612,6 @@
         "displayName": "Figure",
         "purpose": "Proof figures; the largest numbers on the page after the hero."
       },
-      "figure-sm": {
-        "displayName": "Figure small",
-        "purpose": "Paired figures inside a cell."
-      },
       "tab": {
         "displayName": "Tab label",
         "purpose": "The four path labels."

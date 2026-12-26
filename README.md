@@ -41,9 +41,8 @@ per page, and `tools/facts.py` rewrites them from their sources with the date of
 | Fact | Source |
 | :--- | :--- |
 | `wpt` | The WPT results page: subtests, files and the 0.1 gate |
-| `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, and the dates of those runs |
-| `perf` | The performance page (the Linux series, in its own units since round 26L): the memory of a typical page, the time and the instructions of all tests, for Crane and each browser, in how many tests Crane is slower than Chrome, the host, the round and its date; Safari, measured weekly on macOS, is linked, not mixed in |
-| `read` | The date the figures were copied (written only when all three above were fetched) |
+| `frameworks` | The frameworks page: Crane and Chrome on the frameworks' own tests, which Firefox and Safari have not run, and the dates of those runs |
+| `read` | The date the figures were copied (written only when both above were fetched) |
 
 ```bash
 python3 tools/facts.py            # fetch and rewrite
@@ -70,8 +69,8 @@ from the box label the first time), then `python3 tools/drawings.py` to restamp 
 1. Copy it to `releases/<x.y>/index.html` and change the version, the tags (`v<x.y.z>`, `libcrane-v<x.y.z>`), the links
    and what the release ships.
 2. Its figures are the release's own, fixed at release: they are not `tools/facts.py` regions (those follow the
-   latest run). Fill every placeholder from the generation and the performance round the release cites -
-   `{{GEN<N>_*}}`, `{{PERF_*}}`, `{{RELEASE_DATE}}` and `{{RELEASE_DATE_ISO}}` - and check that
+   latest run). Fill every placeholder from the generation that the release cites - `{{GEN_*}}`, `{{GEOMETRY_*}}`,
+   `{{RELEASE_DATE}}` and `{{RELEASE_DATE_ISO}}` - and check that
    `grep -rn '{{' index.html get-started releases sitemap.xml` prints nothing before you deploy.
 3. Add the page to `PAGES` in `tools/highlight.py`, to `FIGURES` in `tools/drawings.py`, to the check loop in
    `.github/workflows/pages.yml` (`releases/` is copied whole) and to `sitemap.xml`.

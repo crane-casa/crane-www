@@ -75,13 +75,6 @@ typography:
     lineHeight: 1.05
     letterSpacing: "-0.03em"
     fontFeature: "'tnum' 1, 'lnum' 1"
-  figure-sm:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(1.5rem, 1.25rem + 0.6vw, 1.875rem)"
-    fontWeight: 760
-    lineHeight: 1.05
-    letterSpacing: "-0.03em"
-    fontFeature: "'tnum' 1, 'lnum' 1"
   tab:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem)"
@@ -339,7 +332,7 @@ Five groups, each with a base (balloon, key dot, glyph) and three dark tints (`-
 - **Display** (780, `clamp(min(2.6rem, 11vw), 1.1rem + 5.2vw, 5.4rem)`, 0.96, -0.035em, wdth 116): the hero h1 only. "minus the pixels." drops to ink-2 at weight 400.
 - **H2** (760, `clamp(2rem, 1.3rem + 2.2vw, 3.25rem)`, 1.05, -0.03em, wdth 112): section heads, the closing head, the Get started and 404 h1.
 - **H3** (700, `clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem)`, 1.25, -0.02em, wdth 108): panel titles, the Built in public head, the latest episode.
-- **Figure** (760, same clamp as H2, tabular lining figures): proof figures, the most prominent numbers on the page. **Figure small** (`clamp(1.5rem, 1.25rem + 0.6vw, 1.875rem)`): paired figures in a cell.
+- **Figure** (760, same clamp as H2, tabular lining figures): proof figures, the most prominent numbers on the page.
 - **Tab** (800, `clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem)`, wdth 118): the four path labels; smaller than H3 by design.
 - **Title** (700, 1.125rem, 1.25): cell and parts-grid heads. **Brand** (800, 1rem, 0.08em, wdth 118): the CRANE wordmark.
 - **Lede** (Source Serif, 400, `clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)`, 1.55; max 56ch): the hero sentence naming Crane.
@@ -449,7 +442,7 @@ token colour is low-chroma, never the pass green, and reads at 7:1 or more on th
 
 ## Workflows
 
-- **Facts** (`tools/facts.py`): rewrites the marked regions (`wpt`, `frameworks`, `perf`, `read`) in `index.html` and `get-started/index.html` from the results site and the GitHub API, each with its date; stdlib only, `--dry-run` prints the diff; it never invents a value and exits 1 with the region unchanged when a source is missing. Run it before every deploy and commit the result; `python3 -m unittest tools/test_facts.py` covers it.
+- **Facts** (`tools/facts.py`): rewrites the marked regions (`wpt`, `frameworks`, `read`) in `index.html` and `get-started/index.html` from the results site and the GitHub API, each with its date; stdlib only, `--dry-run` prints the diff; it never invents a value and exits 1 with the region unchanged when a source is missing. Run it before every deploy and commit the result; `python3 -m unittest tools/test_facts.py` covers it.
 - **Drawings** (`tools/drawings.py`): writes the exploded view and the small figures between `<!--NAME:start-->` and `<!--NAME:end-->` markers, then stamps `site.css?v=` and `site.js?v=` with a hash of both files. Rerun after any CSS or JS edit.
 - **Deploy**: `.github/workflows/pages.yml` publishes on every push to `main` through an allow-list (`index.html`, `get-started/`, `404.html`, `assets/`, `favicon*`, `apple-touch-icon.png`, `icon-*.png`, `robots.txt`, `sitemap.xml`) and fails when a page refers to a local file that did not publish; `.impeccable/`, `PRODUCT.md`, `DESIGN.md`, `tools/` and `README.md` never ship.
 - **URLs** are relative everywhere (the site is a project page under `/crane-www/`); the only absolute URLs are the canonical and social-card addresses, `robots.txt` and `sitemap.xml`.

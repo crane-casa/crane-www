@@ -27,9 +27,9 @@
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=921175b5">
+<link rel="stylesheet" href="../assets/site.css?v=30452ce1">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="../assets/site.js?v=921175b5" defer></script>
+<script src="../assets/site.js?v=30452ce1" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -205,7 +205,7 @@ crane-nightly --version"><svg class="icon i-copy" aria-hidden="true"><use href="
         <p>Crane loads the page, waits, prints it and ends. Nothing listens on a port.</p>
         <div class="code"><div class="box-head"><span class="what">shell</span><button class="copy" type="button" data-what="the commands" data-copy="crane --dump-dom https://example.com
 crane --html-dump=markdown --html-markdown-mode=fit https://example.com
-crane --html-dump=markdown,links --json https://example.com https://example.org"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># the document, as Chrome's headless --dump-dom</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--dump-dom</span> https://example.com</span><span class="ln c"># what the page shows, without its menus and footers</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--html-dump=</span>markdown <span class="t-fl">--html-markdown-mode=</span>fit https://example.com</span><span class="ln c"># several pages, one JSON object each</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--html-dump=</span>markdown,links <span class="t-fl">--json</span> https://example.com https://example.org</span></code></pre></div>
+crane --html-dump=markdown,links --json https://example.com https://example.org"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copy</span><span class="vh"> the commands</span></button></div><pre data-lang="shell"><code><span class="ln c"># the document, as it stands after its scripts</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--dump-dom</span> https://example.com</span><span class="ln c"># what the page shows, without its menus and footers</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--html-dump=</span>markdown <span class="t-fl">--html-markdown-mode=</span>fit https://example.com</span><span class="ln c"># several pages, one JSON object each</span><span class="ln"><span class="t-fn">crane</span> <span class="t-fl">--html-dump=</span>markdown,links <span class="t-fl">--json</span> https://example.com https://example.org</span></code></pre></div>
         <p><code>--wait-until=networkidle</code>, <code>--wait-selector</code> and <code>--timeout</code> say when a page is ready. Every switch: <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/docs/cli.md">docs/cli.md<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
       </section>
 
@@ -325,7 +325,7 @@ defer result.deinit();"><svg class="icon i-copy" aria-hidden="true"><use href="#
         <ul class="limits">
           <li><b>No pixels.</b> No screenshots, and a canvas draws nothing.</li>
           <li><b>The layout is approximate:</b> <a href="../releases/0.2/#not">what it leaves out</a>.</li>
-          <li><b>Memory and time</b> beside four browsers: <a href="../#proof-perf">the figures</a>.</li>
+          <li><b>Memory and time,</b> every browser beside the others: <a class="ext" href="https://crane-casa.github.io/crane/performance/">the performance page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</li>
           <li><b>No built-in media decoders.</b> Decoding audio and video is the host's: a host supplies the decoders through Crane's platform.</li>
           <li><b>WebDriver</b> is built from source (<code>zig build crane-webdriver</code>); the release archives hold <code>crane</code> and <code>libcrane</code>.</li>
           <li><b>WPT scope:</b> testharness tests and crashtests on the worklist; reftests are out.</li>

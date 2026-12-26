@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=921175b5">
+<link rel="stylesheet" href="assets/site.css?v=30452ce1">
 <script>(function(d,q){d.classList.remove("no-js");d.classList.add("js");if(/[?&]still\b/.test(q))d.classList.add("still")})(document.documentElement,location.search)</script>
-<script src="assets/site.js?v=921175b5" defer></script>
+<script src="assets/site.js?v=30452ce1" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -237,15 +237,15 @@
   <div class="wrap">
     <div class="head grid split">
       <h2 id="results-title">Measured in public, every run</h2>
-      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-25">25 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
+      <p>Copied from the published results on <!--fact:read--><time datetime="2026-12-26">26 December 2026</time><!--/fact:read-->. Each figure links to its run.</p>
     </div>
     <div class="proof">
       <div class="cell" id="proof-wpt">
         <h3>Web Platform Tests</h3><!--fact:wpt-->
-        <p class="num pass">1,929,724 <span class="of">/ 1,935,360</span></p>
-        <p class="note">subtests passing across 16,599 files of the worklist.</p>
-        <p class="note"><b>57 files</b> block the gate. <a href="https://crane-casa.github.io/crane/#history">Every generation</a>.</p>
-        <p class="run"><span>Generation 256 · <time datetime="2026-12-25">25 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="num pass">1,985,087 <span class="of">/ 1,998,844</span></p>
+        <p class="note">subtests passing across 19,398 files of the worklist.</p>
+        <p class="note"><b>338 files</b> block the gate. <a href="https://crane-casa.github.io/crane/#history">Every generation</a>.</p>
+        <p class="run"><span>Generation 259 · <time datetime="2026-12-26">26 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:wpt-->
       </div>
       <div class="cell" id="proof-frameworks">
@@ -256,33 +256,12 @@
           <div><dt>Crane</dt><dd>19,672 / 19,692</dd></div>
           <div><dt>Chrome</dt><dd>19,792 / 19,804</dd></div>
         </dl>
-        <p class="method">Angular, htmx, jQuery, React, Svelte, Vue. <a href="https://crane-casa.github.io/crane/frameworks/#not-run">Why Chrome runs 112 more</a>.</p>
+        <p class="method">Angular, htmx, jQuery, React, Svelte, Vue. <a href="https://crane-casa.github.io/crane/frameworks/#not-run">Why Chrome runs 112 more</a>. Firefox and Safari have not run them.</p>
         <p class="run"><span>Runs of <time datetime="2026-11-14">14 Nov</time>–<time datetime="2026-11-23">23 Nov 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/frameworks/">Frameworks results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <!--/fact:frameworks-->
       </div>
-      <div class="cell" id="proof-perf">
-        <h3>Memory and time</h3><!--fact:perf-->
-        <div class="duo">
-          <div><p class="num">34.2 MB</p><p class="lbl">of memory for a typical page</p></div>
-          <div><p class="num">3.93 s</p><p class="lbl">to run 349 tests once</p></div>
-        </div>
-        <p class="slower"><span>Test by test, Crane is slower than Chrome in <a href="https://crane-casa.github.io/crane/performance/#behind">73 of 359</a>.</span></p>
-        <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th><th scope="col"><abbr title="Instructions, in billions">Instr.</abbr></th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Crane</th><td>34.2 MB</td><td>3.93 s</td><td>87.6 bn</td></tr>
-            <tr><th scope="row">Chrome</th><td>418 MB</td><td>8.00 s</td><td>151 bn</td></tr>
-            <tr><th scope="row">Firefox</th><td>572 MB</td><td>6.28 s</td><td>128 bn</td></tr>
-            <tr><th scope="row">Ladybird</th><td>228 MB</td><td>16.30 s</td><td>335 bn</td></tr>
-            <tr><th scope="row">Lightpanda</th><td>115 MB</td><td>13.85 s</td><td>269 bn</td></tr>
-          </tbody>
-        </table>
-        <p class="method">Crane, Chrome, Firefox, Ladybird and Lightpanda on Linux, AMD RYZEN AI MAX+ 395, 32 cores. Safari runs on macOS only: <a href="https://crane-casa.github.io/crane/performance/#safari">its weekly figures</a>.</p>
-        <p class="run"><span>Round 27L · <time datetime="2026-12-24">24 Dec 2026</time></span><a class="ext" href="https://crane-casa.github.io/crane/performance/">Performance, round 27L<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
-        <!--/fact:perf-->
-      </div>
     </div>
-    <p class="proof-foot">MCP, case by case: <a class="ext" href="https://crane-casa.github.io/crane/mcp/">the parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
+    <p class="proof-foot">Time and memory, test by test, every browser beside the others: <a class="ext" href="https://crane-casa.github.io/crane/performance/">the performance page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>. MCP, case by case: <a class="ext" href="https://crane-casa.github.io/crane/mcp/">the parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
   </div>
 </section>
 

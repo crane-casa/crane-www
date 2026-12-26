@@ -56,10 +56,6 @@ def time(d, text=None):
     return f'<time datetime="{d.isoformat()}">{text or short(d)}</time>'
 
 
-def esc(s):
-    return htmllib.escape(s, quote=True)
-
-
 def text_of(html):
     t = re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S)
     t = re.sub(r"<[^>]+>", "", t)
@@ -158,40 +154,6 @@ def parse_frameworks(html):
     return d
 
 
-def measure(section, title):
-    """One chart of the performance page's head: what it is of, and each browser's bar as (name, exact figure, figure)."""
-    m = need(rf'<figcaption><h2>{re.escape(title)}</h2><p>([^<]+)</p></figcaption><ol class="bars">(.*?)</ol>', section, title.lower(), re.S)
-    items = re.findall(r"<li\b(.*?)</li>", m[2], re.S)
-    bars = [(need(r'<span class="who">([^<]+)</span>', i, "browser")[1], need(r'data-tip="[^"|]*\|([\d,.]+) ', i, "exact figure")[1],
-             need(r'<span class="num">([^<]+)</span>', i, "figure")[1]) for i in items]
-    if not bars or bars[0][0] != "Crane":
-        raise FactError(f"no figure of Crane's for {title.lower()} found")
-    return htmllib.unescape(m[1]), bars
-
-
-def parse_performance(html):
-    """The Linux series, in the page's own units (round 26L on): Crane and each browser in the charts of its head, in how
-    many tests Crane is slower than Chrome, the machine, and whether Safari has its section."""
-    m = need(r'<p class="subtitle">Round (\d+[A-Z]?) &middot; (\d{4}-\d{2}-\d{2}) ', html, "round")
-    d = {"round": m[1], "date": iso(m[2])}
-    m = need(r"on one idle machine: ([^,<]+?)(?: w/ [^,<]+)?, (\d+) cores, ([^,(<]+?) \(Linux", html, "machine")
-    d["cpu"], d["cores"], d["os"] = m[1].strip(), int(m[2]), m[3].strip()
-    head = need(r'<section id="headline".*?</section>', html, "headline section", re.S)[0]
-    timed, wall = measure(head, "Wall time")
-    pages, memory = measure(head, "Memory used")
-    _, instructions = measure(head, "Instructions")
-    d["timed"] = num(need(r"([\d,]+) tests", timed, "count of timed tests")[1])
-    d["pages"] = num(need(r"of ([\d,]+)$", pages, "count of pages")[1])
-    names = [b[0] for b in wall]
-    if any([b[0] for b in other] != names for other in (memory, instructions)):
-        raise FactError("the measures are not of the same browsers")
-    d["rows"] = [(n, m[2], w[2], i[2], float(w[1].replace(",", ""))) for n, w, m, i in zip(names, wall, memory, instructions)]
-    m = need(r"<h2>Where Crane is slower than Chrome</h2>\s*<p class=\"cap\">([\d,]+) of ([\d,]+) tests", html, "count of slower tests")
-    d["slower"] = (num(m[1]), num(m[2]))
-    d["safari"] = '<section id="safari">' in html
-    return d
-
-
 # ------------------------------------------------------------------ renderers
 
 EXT = '<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>'
@@ -223,34 +185,8 @@ def render_frameworks(d):
           <div><dt>Crane</dt><dd>{fmt(d["pass"])} / {fmt(d["total"])}</dd></div>
           <div><dt>Chrome</dt><dd>{fmt(d["chrome_pass"])} / {fmt(d["chrome_total"])}</dd></div>
         </dl>
-        <p class="method">{names}. <a href="{RESULTS}frameworks/#not-run">Why Chrome runs {fmt(more)} more</a>.</p>
+        <p class="method">{names}. <a href="{RESULTS}frameworks/#not-run">Why Chrome runs {fmt(more)} more</a>. Firefox and Safari have not run them.</p>
         <p class="run"><span>Runs of {when}</span><a class="ext" href="{RESULTS}frameworks/">Frameworks results{EXT}</a></p>
-        '''
-
-
-def render_perf(d):
-    """What a reader compares: the memory of a page and the time for all tests, Crane's first and each browser's below."""
-    bn = lambda text: text.replace(" billion", " bn").replace(" million", " m")
-    rows = "\n".join(f'            <tr><th scope="row">{esc(name)}</th><td>{esc(memory)}</td><td>{esc(wall)}</td><td>{esc(bn(ins))}</td></tr>'
-                     for name, memory, wall, ins, _ms in d["rows"])
-    crane = d["rows"][0]
-    names = [r[0] for r in d["rows"]]
-    safari = (f' Safari runs on macOS only: <a href="{RESULTS}performance/#safari">its weekly figures</a>.'
-              if d["safari"] else "")
-    return f'''
-        <div class="duo">
-          <div><p class="num">{esc(crane[1])}</p><p class="lbl">of memory for a typical page</p></div>
-          <div><p class="num">{esc(crane[2])}</p><p class="lbl">to run {fmt(d["timed"])} tests once</p></div>
-        </div>
-        <p class="slower"><span>Test by test, Crane is slower than Chrome in <a href="{RESULTS}performance/#behind">{fmt(d["slower"][0])} of {fmt(d["slower"][1])}</a>.</span></p>
-        <table class="br">
-          <thead><tr><th scope="col">Browser</th><th scope="col">Memory</th><th scope="col">Time</th><th scope="col"><abbr title="Instructions, in billions">Instr.</abbr></th></tr></thead>
-          <tbody>
-{rows}
-          </tbody>
-        </table>
-        <p class="method">{esc(", ".join(names[:-1]))} and {esc(names[-1])} on Linux, {esc(d["cpu"])}, {d["cores"]} cores.{safari}</p>
-        <p class="run"><span>Round {esc(d["round"])} · {time(d["date"])}</span><a class="ext" href="{RESULTS}performance/">Performance, round {esc(d["round"])}{EXT}</a></p>
         '''
 
 
@@ -264,23 +200,15 @@ def frameworks():
     return parse_frameworks(page("frameworks/"))
 
 
-def perf():
-    return parse_performance(page("performance/"))
-
-
-
-
-
 def read_date():
     # Only claim a fresh copy when every figure it introduces was fetched.
-    wpt(), frameworks(), perf()
+    wpt(), frameworks()
     return time(TODAY, long(TODAY))
 
 
 FACTS = {
     "wpt": lambda: render_wpt(wpt()),
     "frameworks": lambda: render_frameworks(frameworks()),
-    "perf": lambda: render_perf(perf()),
     "read": read_date,
 }
 
