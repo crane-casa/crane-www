@@ -89,7 +89,7 @@
     <div class="wrap">
       <h1>Crane 0.2</h1>
       <p class="lede">Crane knows where things are on a page now. Clicks at a point, scrolling, drag and drop and text selection work, for Playwright, Puppeteer and AI agents. It still draws no pixels.</p>
-      <p class="status"><span>Release <code>v0.2.0</code> · <time datetime="{{RELEASE_DATE_ISO}}">{{RELEASE_DATE}}</time></span><span><a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v0.2.0">Release notes and downloads<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64</span></p>
+      <p class="status"><span>Release <code>v0.2.0</code> · <time datetime="2026-12-28">December 28, 2026</time></span><span><a class="ext" href="https://github.com/crane-casa/crane/releases/tag/v0.2.0">Release notes and downloads<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></span><span>macOS 13+ or Linux with glibc 2.31+ · arm64 or x86_64</span></p>
     </div>
   </div>
 
@@ -129,7 +129,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         <h3>For agents and command lines</h3>
         <ul>
           <li><b>A page as HTML, Markdown or a list of links:</b> <code>crane --dump-dom URL</code> prints the document as it stands after its scripts, <code>--html-dump=markdown</code> what the page shows. Several addresses at once, <code>--json</code>, and what to wait for. <a href="../../get-started/#dump">How</a>.</li>
-          <li><b>Three more MCP tools:</b> <code>get_page_markdown</code>, <code>list_page_links</code>, and <code>list_downloads</code> for the files that a page has downloaded. <code>evaluate_script</code> takes a <code>timeout</code>.</li>
+          <li><b>Four more MCP tools:</b> <code>get_page_markdown</code>, <code>list_page_links</code>, <code>list_downloads</code> for the files that a page has downloaded, and <code>wait_for_event</code>, which waits for the first of several things on a page and says which it was. <code>evaluate_script</code> takes a <code>timeout</code>.</li>
         </ul>
         <h3>For Playwright and Puppeteer</h3>
         <ul>
@@ -140,7 +140,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         </ul>
         <h3>On the page</h3>
         <ul>
-          <li><b>Geometry:</b> <code>getBoundingClientRect()</code>, <code>elementFromPoint()</code>, scroll sizes, ResizeObserver, IntersectionObserver and container queries answer from an approximate layout, with the metrics of the page's own fonts. Of the boxes that Chrome 160, Firefox 162 and Safari 27.3 put at the same place, within 4 px, on {{GEOMETRY_PAGES}} saved pages, Crane puts {{GEOMETRY_SHARE}} there too.</li>
+          <li><b>Geometry:</b> <code>getBoundingClientRect()</code>, <code>elementFromPoint()</code>, scroll sizes, ResizeObserver, IntersectionObserver and container queries answer from an approximate layout, with the metrics of the page's own fonts. Of the boxes that Chrome 160, Firefox 162 and Safari 27.3 put at the same place, within 4 px, on 36 saved pages, Crane puts 87 of 100 there too.</li>
           <li><b>Scrolling</b> by script, wheel, keys, a finger, a <code>#fragment</code> and the focus, in pages, frames and elements.</li>
           <li><b>Typing and pointing:</b> the caret stands where the click was, double clicks select words, undo and redo work, and sliders, dates and times take keys.</li>
           <li><b>SVG drawings and their labels</b> have a size and a place, so a chart can be clicked and measured.</li>
@@ -163,11 +163,11 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
 
       <section aria-labelledby="ships">
         <h2 id="ships">What 0.2 ships</h2>
-        <p>The web platform, minus the pixels: DOM, the HTML parser, the CSS cascade, computed style and an approximate layout, Fetch with HTTP/1.1 and HTTP/2, WebSockets, Service Workers, IndexedDB, Web Storage, WebCrypto, Streams, the accessibility tree and HTML's event loop, on V8 {{V8_VERSION}} (Chrome 160's, with ICU and Temporal). Each algorithm is written from its specification, step by step.</p>
+        <p>The web platform, minus the pixels: DOM, the HTML parser, the CSS cascade, computed style and an approximate layout, Fetch with HTTP/1.1 and HTTP/2, WebSockets, Service Workers, IndexedDB, Web Storage, WebCrypto, Streams, the accessibility tree and HTML's event loop, on V8 16.0.141.32 (Chrome 160's, with ICU and Temporal). Each algorithm is written from its specification, step by step.</p>
         <ul>
           <li><b>The <code>crane</code> CLI</b>, a headless browser daemon: it opens a page and logs its navigations, <code>console.*</code>, uncaught errors and rejections until Ctrl-C. <a href="../../get-started/#cli">Run it</a>.</li>
           <li><b>The Chrome DevTools Protocol</b> on <code>127.0.0.1:9222</code>, for Playwright and Puppeteer. <a href="../../get-started/#cdp">What works</a>.</li>
-          <li><b>A built-in MCP server</b> with chrome-devtools-mcp's tools and three of its own, on <code>127.0.0.1:9223/mcp</code> or over stdio with <code>--mcp</code>, in the browser's own process. <a href="../../get-started/#mcp">Add it to your agent</a>; <a class="ext" href="https://crane-casa.github.io/crane/mcp/">the parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</li>
+          <li><b>A built-in MCP server</b> with chrome-devtools-mcp's tools and four of its own, on <code>127.0.0.1:9223/mcp</code> or over stdio with <code>--mcp</code>, in the browser's own process. <a href="../../get-started/#mcp">Add it to your agent</a>; <a class="ext" href="https://crane-casa.github.io/crane/mcp/">the parity report<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</li>
           <li><b><code>crane-lib</code></b>: Crane as a Zig package (<code>zig fetch --save git+https://github.com/crane-casa/crane#v0.2.0</code>), and a thread-safe C ABI as one self-contained <code>libcrane.a</code> with <code>include/crane.h</code>. <a href="../../get-started/#zig">Zig and C</a>.</li>
         </ul>
         <p>One binary with every external library compiled in: V8 with its ICU data, Chromium's <code>libc++</code>, libcurl, BoringSSL, Mbed TLS, nghttp2, zlib, Brotli, libjpeg-turbo, libwebp, dav1d, Expat, NanoSVG and SQLite. It loads only the system's C library and, on macOS, the system frameworks. It is built ReleaseSafe, with its debug information in a separate archive, so a crash prints a trace and a block to paste into an issue.</p>
@@ -175,7 +175,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
 
       <section aria-labelledby="gate">
         <h2 id="gate">The gate</h2>
-        <p>A file of Crane's <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/tests/wpt_0_1_worklist.txt">WPT worklist<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> blocks when it times out, errors or crashes, or runs with none of its subtests passing. 0.1 was released with none that blocks. The list has {{GEN_FILES_MORE}} files more now, most of them about layout, and the files that block are worked down in 0.3. The figures of 0.2, from generation {{GEN_NUMBER}}:</p>
+        <p>A file of Crane's <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/tests/wpt_0_1_worklist.txt">WPT worklist<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> blocks when it times out, errors or crashes, or runs with none of its subtests passing. 0.1 was released with none that blocks. The list has {{GEN_FILES_MORE}} files more now, most of them about layout. The figures of 0.2, from generation {{GEN_NUMBER}}:</p>
         <table class="table">
           <thead><tr><th scope="col">Measure</th><th scope="col">Generation {{GEN_NUMBER}}</th></tr></thead>
           <tbody>
@@ -196,7 +196,8 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
         <h2 id="not">What is not in 0.2</h2>
         <ul class="limits">
           <li><b>No pixels, by design.</b> A canvas draws nothing, and there are no screenshots.</li>
-          <li><b>The layout is approximate.</b> {{GEOMETRY_MISSING}} Vertical writing is laid out in horizontal lines.</li>
+          <li><b>The layout is approximate.</b> Arabic and Hindi letters are measured one by one, CSS anchors and <code>shape-outside</code> place nothing, and justified text is not spread. Vertical writing is laid out in horizontal lines.</li>
+          <li><b>Some endless loops cannot be ended by a client</b> (<a class="ext" href="https://github.com/crane-casa/crane/issues/1613">#1613<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>), and a page that uses memory without end can end the browser with all its tabs, as in 0.1. A process for each page is to answer both.</li>
           <li><b>No built-in media decoders.</b> Decoding audio and video is the host's: a host supplies the decoders through Crane's platform. Pictures are read in PNG, JPEG, GIF, BMP, WebP, AVIF and SVG, not in JPEG XL.</li>
           <li><b>WebDriver</b> is built from source (<code>zig build crane-webdriver</code>); the release archives hold <code>crane</code> and <code>libcrane</code>.</li>
           <li><b>WPT scope:</b> testharness tests and crashtests on the worklist; reftests are out.</li>
@@ -237,9 +238,9 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
       <section aria-labelledby="next">
         <h2 id="next">Next: 0.3</h2>
         <ul>
+          <li><a class="ext" href="https://github.com/crane-casa/crane/issues/717">Screenshots and PDF of a page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          <li><a class="ext" href="https://github.com/crane-casa/crane/issues/691">A process for each page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
           <li><a class="ext" href="https://github.com/crane-casa/crane/issues/46">Canvas 2D pixel output<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-          <li><a class="ext" href="https://github.com/crane-casa/crane/issues/47">The rest of the Chrome DevTools Protocol<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-          <li><a class="ext" href="https://github.com/crane-casa/crane/issues/133">Crane on Windows<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
         </ul>
         <p class="back"><a class="ext" href="https://github.com/crane-casa/crane/milestone/3">Everything in milestone 0.3<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <p>Crane is built in public by its maintainer and AI agents: <a class="ext" href="https://github.com/crane-casa/crane/blob/main/AGENTS.md">AGENTS.md<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> is the rulebook, and every change passes the same gates. Found a problem? <a href="../../get-started/#bugs">Report a bug</a>.</p>
