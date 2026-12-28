@@ -176,19 +176,19 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
 
       <section aria-labelledby="gate">
         <h2 id="gate">The gate</h2>
-        <p>A file of Crane's <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/tests/wpt_0_1_worklist.txt">WPT worklist<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> blocks when it times out, errors or crashes, or runs with none of its subtests passing. 0.1 was released with none that blocks. The list has {{GEN_FILES_MORE}} files more now, most of them about layout. The figures of 0.2, from generation {{GEN_NUMBER}}:</p>
+        <p>A file of Crane's <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/tests/wpt_0_1_worklist.txt">WPT worklist<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> blocks when it times out, errors or crashes, or runs with none of its subtests passing. 0.1 was released with none that blocks. The list has 5,480 files more now, most of them about layout. The figures of 0.2, from generation 264:</p>
         <table class="table">
-          <thead><tr><th scope="col">Measure</th><th scope="col">Generation {{GEN_NUMBER}}</th></tr></thead>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Generation 264</th></tr></thead>
           <tbody>
-            <tr><td>Subtests passing</td><td>{{GEN_PASSED}} of {{GEN_ALL}} ({{GEN_RATE}})</td></tr>
-            <tr><td>Files on the worklist</td><td>{{GEN_FILES}} WPT files, and {{GEN_OWN_FILES}} of Crane's own tests ({{GEN_OWN_BLOCKING}} blocking), counted apart</td></tr>
-            <tr><td>Files that block</td><td>{{GEN_BLOCKING}}, none of them by a crash</td></tr>
-            <tr><td>Pass rate outside <code>encoding/</code></td><td>{{GEN_RATE_NO_ENCODING}}</td></tr>
-            <tr><td>Mean pass rate per file</td><td>{{GEN_RATE_MEAN}}</td></tr>
-            <tr><td>Exempt files, each with its evidence</td><td>{{GEN_EXEMPT}}</td></tr>
+            <tr><td>Subtests passing</td><td>2,010,476 of 2,026,110 (99.23%)</td></tr>
+            <tr><td>Files on the worklist</td><td>20,638 WPT files, and 2,839 of Crane's own tests (0 blocking), counted apart</td></tr>
+            <tr><td>Files that block</td><td>269, none of them by a crash</td></tr>
+            <tr><td>Pass rate outside <code>encoding/</code></td><td>98.2%</td></tr>
+            <tr><td>Mean pass rate per file</td><td>95.6%</td></tr>
+            <tr><td>Exempt files, each with its evidence</td><td>249</td></tr>
           </tbody>
         </table>
-        <p class="back"><span>Generation {{GEN_NUMBER}} · <time datetime="{{GEN_DATE_ISO}}">{{GEN_DATE}}</time></span> · <a class="ext" href="https://crane-casa.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
+        <p class="back"><span>Generation 264 · <time datetime="2026-12-28">December 28, 2026</time></span> · <a class="ext" href="https://crane-casa.github.io/crane/">WPT results<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
         <p>A file can be exempt only for one of six reasons, each listed with its evidence in <a class="ext" href="https://github.com/crane-casa/crane/blob/v0.2.0/tools/wpt_gate_exemptions.txt"><code>tools/wpt_gate_exemptions.txt</code><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>: all three browsers intentionally do otherwise; a test bug filed upstream; geometry no renderer answers yet (<code>needs-renderer</code>); a media decoder the platform does not have (<code>needs-decoder</code>); Crane equals the browser majority subtest by subtest (<code>follows-majority</code>); or a feature only one browser ships (<code>single-shipper</code>). <code>encoding/</code> holds a large share of the subtests, which is why the rate outside it is shown.</p>
         <p>Time and memory, test by test, every browser beside the others: <a class="ext" href="https://crane-casa.github.io/crane/performance/">the performance page<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>.</p>
       </section>
