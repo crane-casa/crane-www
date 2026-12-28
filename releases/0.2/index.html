@@ -196,7 +196,7 @@ crane --version"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"
       <section aria-labelledby="not">
         <h2 id="not">What is not in 0.2</h2>
         <ul class="limits">
-          <li><b>No pixels, by design.</b> A canvas draws nothing, and there are no screenshots.</li>
+          <li><b>No pixels of a page, by design:</b> there are no screenshots. A canvas fills rectangles and copies pictures, but draws no shapes, lines or text.</li>
           <li><b>The layout is approximate.</b> Arabic and Hindi letters are measured one by one, CSS anchors and <code>shape-outside</code> place nothing, and justified text is not spread. Vertical writing is laid out in horizontal lines.</li>
           <li><b>Some endless loops cannot be ended by a client</b> (<a class="ext" href="https://github.com/crane-casa/crane/issues/1613">#1613<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>), and a page that uses memory without end can end the browser with all its tabs, as in 0.1. A process for each page is to answer both.</li>
           <li><b>No built-in media decoders.</b> Decoding audio and video is the host's: a host supplies the decoders through Crane's platform. Pictures are read in PNG, JPEG, GIF, BMP, WebP, AVIF and SVG, not in JPEG XL.</li>
